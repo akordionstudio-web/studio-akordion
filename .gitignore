@@ -1,0 +1,19 @@
+.DS_Store
+.vercel
+.netlify
+.claude/
+.env*
+
+# kept on this computer only, never published
+backup/
+tools/
+README.md
+assets/swipe-file/
+assets/Group 2.png
+assets/clients/Vector.png
+assets/clients/Vector-1.png
+assets/clients/uptocode_ai_logo 1_SVG.png
+assets/closing/bellows.jpg
+assets/closing/mountains-ink.jpg
+assets/testimonials/Rectangle 11.png
+assets/testimonials/client-1.jpg

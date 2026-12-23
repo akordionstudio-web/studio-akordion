@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- TODO at public launch: remove this line so search engines can list the site -->
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Akordion — Your design team for real craft, real fast</title>
+  <meta name="description" content="Studio Akordion is a design atelier in Colombo, Sri Lanka, for products, brands, websites, and everything around them.">
+  <meta name="theme-color" content="#19181a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studio Akordion — Your design team for real craft, real fast">
+  <meta property="og:description" content="Studio Akordion is a design atelier in Colombo, Sri Lanka, for products, brands, websites, and everything around them.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Hide the page behind the loading intro before it first paints. It plays once per visit (until the
+       tab is closed), and is skipped for links to a section and for people who ask for less motion.
+       The timeout means the page can never stay hidden. */
+    var seen = false;
+    try { seen = sessionStorage.getItem('studio-intro') === 'seen'; } catch (e) {}
+    if (!seen && !location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('is-loading');
+      try { sessionStorage.setItem('studio-intro', 'seen'); } catch (e) {}
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      setTimeout(function () { if (!window.studioAtTheDoor) document.documentElement.classList.remove('is-loading'); }, 9000);
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip pill pill--filled" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__group nav__group--left">
+      <a class="pill" href="#work">Swipe file</a>
+      <a class="pill" href="#services">Services</a>
+    </div>
+    <div class="brand">
+      <svg class="sprite" aria-hidden="true"><filter id="wob1" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wob2" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wob3" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+      <a class="brand__word brand__word--left" href="#top" aria-label="Studio Akordion, home">Studio</a>
+      <a class="brand__hello pill" href="mailto:hello.studioakordion@gmail.com">Say hello</a>
+      <a class="brand__word brand__word--right" href="#top" aria-hidden="true" tabindex="-1">Akordion</a>
+    </div>
+    <div class="nav__group nav__group--right">
+      <a class="pill" href="#team">Team</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <p class="hero__intro">Studio Akordion is a design atelier for products, brands, websites, and everything around them, with every detail hand refined from first concept to final screen.</p>
+        <div class="emblem">
+          <div class="emblem__bob">
+            <div class="emblem__tilt">
+            <div class="emblem__grain">
+              <div class="emblem__boil">
+                <img class="emblem__shadow" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:6" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:5" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:4" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:3" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:2" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__edge" style="--i:1" src="assets/emblem.png" width="1000" height="902" alt="">
+                <img class="emblem__face" src="assets/emblem-paper.png" width="1000" height="902" alt="Studio Akordion emblem" draggable="false">
+                <canvas class="emblem__dents" width="1000" height="902" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+        <h1 class="statement" id="hero-title">Your design team<br> for real craft,<br> real fast</h1>
+        <div class="clients">
+          <p class="sticker sticker--note" id="clients-note">Selected clients</p>
+          <ul class="stickers" aria-labelledby="clients-note">
+            <li class="sticker sticker--uptocode" tabindex="0"><img src="assets/clients/uptocode.png" width="520" height="208" alt="UpToCode" draggable="false"><span class="sticker__name" aria-hidden="true">UpToCode</span></li>
+            <li class="sticker sticker--thrive" tabindex="0"><img src="assets/clients/thrive-360.png" width="520" height="502" alt="Thrive 360" draggable="false"><span class="sticker__name" aria-hidden="true">Thrive 360</span></li>
+            <li class="sticker sticker--acpr" tabindex="0"><img src="assets/clients/acpr.png" width="369" height="520" alt="ACPR" draggable="false"><span class="sticker__name" aria-hidden="true">ACPR</span></li>
+        </ul>
+        </div>
+        <svg class="sprite" aria-hidden="true"><filter id="boil1" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil2" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil3" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil4" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil5" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil6" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+      </div>
+      <canvas class="blocks eq grain" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- Swipe file teaser. Web-sized copies live in assets/swipe/, originals in assets/swipe-file/.
+         --r is the shape of each card -->
+    <section class="swipe" id="work" aria-labelledby="swipe-title">
+      <div class="swipe__back"><h2 class="swipe__title" id="swipe-title">Swipe file</h2></div>
+      <ul class="swipe__canvas" aria-hidden="true">
+        <li class="shot shot--p" style="--x:2; --y:0.117; --s:1.0; --mx:10; --my:0.326; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/daily-387.jpg" width="960" height="770" alt="" decoding="async" draggable="false" style="object-position:50% 50%"></span></li>
+        <li class="shot shot--l" style="--x:0; --y:0.555; --s:0.95; --mx:14; --my:0.717; --r:960/690"><span class="shot__sleeve"><img src="assets/swipe/project-187.jpg" width="960" height="690" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:4; --y:1.163; --s:0.92; --mx:87; --my:1.35; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/project-542.jpg" width="960" height="770" alt="" decoding="async" draggable="false" style="object-position:6% 50%"></span></li>
+        <li class="shot shot--l" style="--x:28; --y:0.0; --s:1.05; --mx:13; --my:0.064; --r:960/770"><span class="shot__sleeve"><img src="assets/swipe/project-32.jpg" width="960" height="770" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:24; --y:0.683; --s:0.94; --mx:11; --my:0.979; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/project-393.jpg" width="960" height="690" alt="" decoding="async" draggable="false" style="object-position:50% 50%"></span></li>
+        <li class="shot shot--l" style="--x:29; --y:1.109; --s:0.9; --mx:51; --my:1.05; --r:960/770"><span class="shot__sleeve"><img src="assets/swipe/project-508.jpg" width="960" height="770" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:49; --y:0.064; --s:1.04; --mx:50; --my:0.0; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/project-95.jpg" width="960" height="770" alt="" decoding="async" draggable="false" style="object-position:50% 50%"></span></li>
+        <li class="shot shot--l" style="--x:53; --y:0.533; --s:0.96; --mx:52; --my:0.403; --r:960/770"><span class="shot__sleeve"><img src="assets/swipe/project-109.jpg" width="960" height="770" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:72; --y:0.16; --s:0.96; --mx:90; --my:0.339; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/project-107.jpg" width="960" height="752" alt="" decoding="async" draggable="false" style="object-position:50% 50%"></span></li>
+        <li class="shot shot--l" style="--x:76; --y:0.587; --s:1.08; --mx:86; --my:0.698; --r:960/769"><span class="shot__sleeve"><img src="assets/swipe/project-327.jpg" width="960" height="769" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:71; --y:1.077; --s:1.0; --mx:89; --my:0.96; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/project-116.jpg" width="960" height="770" alt="" decoding="async" draggable="false" style="object-position:0% 50%"></span></li>
+        <li class="shot shot--l" style="--x:99; --y:0.021; --s:0.92; --mx:88; --my:0.045; --r:960/770"><span class="shot__sleeve"><img src="assets/swipe/project-234.jpg" width="960" height="770" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--p" style="--x:97; --y:0.661; --s:1.06; --mx:48; --my:0.666; --r:3/4"><span class="shot__sleeve"><img src="assets/swipe/daily-505-mobile.jpg" width="960" height="770" alt="" decoding="async" draggable="false" style="object-position:100% 50%"></span></li>
+        <li class="shot shot--l" style="--x:100; --y:1.141; --s:1.0; --mx:13; --my:1.338; --r:960/690"><span class="shot__sleeve"><img src="assets/swipe/project-152.jpg" width="960" height="690" alt="" decoding="async" draggable="false"></span></li>
+        <li class="shot shot--l" style="--x:51; --y:1.216; --s:0.9; --mx:49; --my:1.293; --r:960/690"><span class="shot__sleeve"><img src="assets/swipe/project-115.jpg" width="960" height="690" alt="" decoding="async" draggable="false"></span></li>
+      </ul>
+      <a class="swipe__go pill" href="work.html">View swipe file</a>
+    </section>
+
+    <section class="section wrap offer" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Design of every kind, finished to the last detail</h2>
+      <div class="offer__media" aria-hidden="true">
+        <!-- the mesh is drawn by the script at the end of the page -->
+        <canvas class="offer__mesh"></canvas>
+          <div class="offer__shot is-on"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+          <div class="offer__shot"></div>
+      </div>
+      <div class="offer__copy">
+        <p class="offer__text is-on" id="offer-1">Without research, a team ends up building on guesses, and the product pays for it later in rework and lost users. We talk to your users, test early ideas with them, and hand you clear findings your whole team can act on.</p>
+        <p class="offer__text" id="offer-2">Unclear wording quietly loses people: they hesitate at a button, misread a message or give up on a form. We write the words inside your product to be short, plain and consistent, in a voice that sounds like you.</p>
+        <p class="offer__text" id="offer-3">A product that is hard to figure out loses people before they see its value. We design the whole thing, from the flows to the smallest interaction, so it feels simple to use and is ready for your team to build.</p>
+        <p class="offer__text" id="offer-4">A website that doesn&rsquo;t say clearly what you do sends visitors straight back to the search results. We design sites that make your offer clear in seconds, feel considered to move through, and leave no doubt about the next step.</p>
+        <p class="offer__text" id="offer-5">A brand that looks different on every screen and slide makes a business feel less reliable than it is. We build the whole identity: logo, colour, type and the rules that keep it consistent, in a form your team can pick up and use.</p>
+        <p class="offer__text" id="offer-6">When the visuals are half-finished, people read it as a lack of care, whatever the product does well. We work out layout, type, colour and the small details people feel, so what they see matches the quality of what you built.</p>
+        <p class="offer__text" id="offer-7">Campaigns that look different from one post to the next are easy to scroll past and hard to remember. We design visuals, social posts and ads that are clear at a glance and recognisably yours, so each one adds to the same picture.</p>
+        <p class="offer__text" id="offer-8">A good idea gets lost in a cluttered deck, and the room decides before the story lands. We shape your story into a clear flow with clean slides and visuals that carry the point, so people follow it easily.</p>
+        <p class="offer__text" id="offer-9">An app that is awkward to use one-handed, with tiny buttons and confusing navigation, gets deleted fast. We design apps that feel natural in the hand: clear navigation, easy-to-reach controls and the small details each platform expects.</p>
+        <p class="offer__text" id="offer-10">Building before testing means finding the problems when they are most expensive to fix. We turn your idea into a clickable prototype first, so you and real users can try the flow and we fix what&rsquo;s wrong before anything is built.</p>
+        <p class="offer__text" id="offer-11">A product can look right and still feel off: slow responses, flat clicks, abrupt changes. People may not name it, but they notice. We design the feedback, motion and timing so every click feels right, and people want to keep using it.</p>
+      </div>
+      <ul class="offer__list">
+        <li><button type="button" class="offer__name is-on" aria-describedby="offer-1" aria-pressed="true">UX research</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-2" aria-pressed="false">UX writing</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-3" aria-pressed="false">Product design</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-4" aria-pressed="false">Web design</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-5" aria-pressed="false">Brand identity</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-6" aria-pressed="false">Visual craft</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-7" aria-pressed="false">Marketing design</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-8" aria-pressed="false">Pitch decks</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-9" aria-pressed="false">Mobile apps</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-10" aria-pressed="false">Clickable prototypes</button></li>
+        <li><button type="button" class="offer__name" aria-describedby="offer-11" aria-pressed="false">Interaction and motion</button></li>
+      </ul>
+    </section>
+
+    <section class="section wrap wrapped" id="numbers" aria-labelledby="numbers-title">
+      <div class="wrapped__stage">
+        <h2 id="numbers-title">Year 1,<br>in numbers</h2>
+        <div class="wrapped__art" aria-hidden="true"><div class="wrapped__boil"><canvas></canvas></div></div>
+        <ul class="wrapped__list">
+          <li class="is-on"><span class="wrapped__n">100%</span><h3>Hands-on</h3><p>No handoffs. The people you talk to are the ones designing your product.</p></li>
+          <li><span class="wrapped__n">4</span><h3>Projects</h3><p>Across product and web, each one finished and handed over.</p></li>
+          <li><span class="wrapped__n">170</span><h3>Screens</h3><p>Across all 4 projects by a team of 4.</p></li>
+        </ul>
+        <p class="wrapped__next">And more<br>to come</p>
+      </div>
+    </section>
+
+    <!-- TODO: confirm titles and add photos in place of the initials -->
+    <!-- Team: paper cutouts in assets/team/, made from a photo with tools/cutout.swift -->
+    <section class="section wrap team" id="team" aria-labelledby="team-title">
+      <h2 id="team-title">A small team that will fuss over <br>your project as if it were our own</h2>
+      <ul class="team__table">
+        <li class="cutout" tabindex="0">
+          <img src="assets/team/member-1.png" width="640" height="908" alt="Sanjay Sriskandharajah" draggable="false">
+          <div class="cutout__tag"><h3>Sanjay Sriskandharajah</h3><p>Founder</p></div>
+        </li>
+        <li class="cutout" tabindex="0">
+          <img src="assets/team/member-3.png" width="640" height="922" alt="Sriram Rajeswaran" draggable="false">
+          <div class="cutout__tag"><h3>Sriram Rajeswaran</h3><p>Co-founder</p></div>
+        </li>
+        <li class="cutout" tabindex="0">
+          <img src="assets/team/member-2.png" width="640" height="757" alt="Safra Rifai" draggable="false">
+          <div class="cutout__tag"><h3>Safra Rifai</h3><p>Senior Designer</p></div>
+        </li>
+        <li class="cutout" tabindex="0">
+          <img src="assets/team/member-4.png" width="640" height="702" alt="Madula Raveendran" draggable="false">
+          <div class="cutout__tag"><h3>Madula Raveendran</h3><p>Senior Designer</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Testimonials: two client messages, one from each side. ACPR's is still being typed. -->
+    <section class="section wrap voices" aria-label="What our clients say">
+      <ul class="chat">
+        <li class="col col--1">
+          <ul class="stack stack--up" aria-hidden="true">
+            <li class="ghost"><i></i><b class="p2" style="--k:.62"></b></li>
+            <li class="ghost"><i></i><b class="p1" style="--k:.44"></b></li>
+            <li class="ghost"><i></i><b class="p3" style="--k:.78"></b></li>
+            <li class="ghost"><i></i><b class="p1" style="--k:.5"></b></li>
+          </ul>
+          <div class="msg msg--left">
+            <span class="msg__face"><img src="assets/testimonials/client-1.png" alt="" draggable="false"></span>
+            <div class="msg__body">
+              <p class="msg__name"><strong>Thenuka Dharmaratne</strong> Founder, UpToCode</p>
+              <blockquote class="msg__bubble">Collaborating with the team was a total breath of fresh air. Great design takes meticulous attention to detail and a deep understanding of our vision. They nailed it!<span class="vinyl msg__logo msg__logo--uptocode"><img src="assets/clients/uptocode.png" alt="UpToCode" draggable="false"></span></blockquote>
+            </div>
+          </div>
+          <ul class="stack stack--down" aria-hidden="true">
+            <li class="ghost"><i></i><b class="p1" style="--k:.4"></b></li>
+            <li class="ghost"><i></i><b class="p3" style="--k:.7"></b></li>
+            <li class="ghost"><i></i><b class="p2" style="--k:.52"></b></li>
+            <li class="ghost"><i></i><b class="p1" style="--k:.6"></b></li>
+          </ul>
+        </li>
+        <li class="col col--2">
+          <ul class="stack stack--up" aria-hidden="true">
+            <li class="ghost"><i></i><b class="p1" style="--k:.5"></b></li>
+            <li class="ghost"><i></i><b class="p2" style="--k:.7"></b></li>
+            <li class="ghost"><i></i><b class="p1" style="--k:.36"></b></li>
+            <li class="ghost"><i></i><b class="p3" style="--k:.6"></b></li>
+          </ul>
+          <div class="msg msg--right">
+            <span class="msg__face" aria-hidden="true">A</span>
+            <div class="msg__body">
+              <p class="msg__name"><strong>Anushani Alagarajah</strong> Executive Director, ACPR</p>
+              <p class="msg__bubble msg__bubble--typing">Anushani is typing<span aria-hidden="true"><i></i><i></i><i></i></span><span class="vinyl msg__logo msg__logo--acpr"><img src="assets/clients/acpr.png" alt="ACPR" draggable="false"></span></p>
+            </div>
+          </div>
+          <ul class="stack stack--down" aria-hidden="true">
+            <li class="ghost"><i></i><b class="p2" style="--k:.66"></b></li>
+            <li class="ghost"><i></i><b class="p1" style="--k:.46"></b></li>
+            <li class="ghost"><i></i><b class="p2" style="--k:.58"></b></li>
+            <li class="ghost"><i></i><b class="p3" style="--k:.75"></b></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <p class="faq__intro">Thinking of working with us? You&rsquo;ll find the useful things below.</p>
+      <details name="faq" open><summary>What do you work on?</summary><p>Products, websites, brands and everything around them: UX, copywriting, marketing design, ads, social media and pitch decks. We work with founders, growing teams and agencies.</p></details>
+      <details name="faq"><summary>How does a project start?</summary><p>With a short conversation about what you&rsquo;re building and what you need. We agree on scope, timeline and cost, then kick off. If research is needed, we start there, and you see a first concept soon after.</p></details>
+      <details name="faq"><summary>How long does a project take?</summary><p>You can usually expect a first concept within 24 to 48 hours of kickoff, whether it&rsquo;s a website, a product or a pitch deck. If research comes first, that starts once it&rsquo;s done. The full timeline depends on the work, and we&rsquo;ll agree on it with you up front.</p></details>
+      <details name="faq"><summary>How is pricing handled?</summary><p>It depends on the work. Some projects are a fixed price and others are a monthly retainer. The cost reflects the scope, the timeline and the effort involved, and we&rsquo;ll give you a clear quote before we start.</p></details>
+      <details name="faq"><summary>Do you work with agencies?</summary><p>Yes. We partner with agencies as an extra design team on their clients&rsquo; projects, working alongside their people, and we keep that work confidential.</p></details>
+      <details name="faq"><summary>Do you work with clients outside Sri Lanka?</summary><p>Yes, we already do. We work with clients remotely, and where we&rsquo;re based makes little difference to how we work together.</p></details>
+      <details name="faq"><summary>Can you help with something we&rsquo;ve already started?</summary><p>Yes. We can pick up a product, site or brand that&rsquo;s already in progress and take it further. We won&rsquo;t start from scratch unless you want us to.</p></details>
+      <details name="faq"><summary>Do you use AI in your work?</summary><p>Yes, as an assistant. It helps with repetitive and groundwork tasks so we can move faster, but it doesn&rsquo;t replace our judgement. Everything it produces goes through us first, so you get our expertise and not just an AI output.</p></details>
+      <details name="faq"><summary>Why is there so little work to see?</summary><p>We started in 2025, and much of our work is under NDA or done through partner agencies, so we can&rsquo;t show it. The swipe file has what we can share, and a projects page covering two of our projects in detail is coming soon.</p></details>
+    </section>
+  </main>
+
+  <!-- The light sheet under the site: the dark page lifts off it at the end -->
+  <div class="under">
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">Have a project in mind?</h2>
+      <p class="closing__text">Tell us what you&rsquo;re building and what you need. <span>We&rsquo;ll come back with a clear next step.</span></p>
+      <a class="hello" href="mailto:hello.studioakordion@gmail.com"><span class="hello__boil"><span class="hello__ink">Say hello</span></span></a>
+    </section>
+
+  <footer class="footer">
+    <div class="footer__row wrap">
+      <nav aria-label="Footer">
+        <a class="pill" href="#work">Swipe file</a>
+        <a class="pill" href="#services">Services</a>
+        <a class="pill" href="#team">Team</a>
+        <a class="pill" href="#faq">FAQ</a>
+      </nav>
+      <p class="footer__social">
+        <a class="pill" href="https://www.instagram.com/studio.akordion/" rel="noopener">Instagram</a>
+        <!-- TODO: add href="..." to these two once the page addresses are known -->
+        <a class="pill">LinkedIn</a>
+        <a class="pill">X</a>
+        <a class="pill" href="mailto:hello.studioakordion@gmail.com">hello.studioakordion@gmail.com</a>
+      </p>
+      <p><span class="pill">© 2026 Studio Akordion</span></p>
+    </div>
+  </footer>
+    <img class="closing__land" src="assets/closing/mountains.jpg" width="1800" height="1115" alt="" loading="lazy">
+  </div>
+
+  <script>
+    /* Touch sounds, synthesised in the browser so there are no audio files.
+       This block is the same in index.html and work.html: change both together. */
+    window.studioSound = (function () {
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      var ctx = null, out = null, noise = null;
+      var on = true;
+      try { on = localStorage.getItem('studio-sound') !== 'off'; } catch (e) {}
+
+      function wake(early) {
+        if (!on || !Audio) return false;
+        if (!early && !(ctx && ctx.state === 'running') && navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
+        if (!ctx) {
+          ctx = new Audio();
+          out = ctx.createGain();
+          out.gain.value = .5;
+          out.connect(ctx.destination);
+          noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+          var data = noise.getChannelData(0), last = 0;
+          /* slightly softened noise with random crackle, closer to paper than plain hiss */
+          for (var i = 0; i < data.length; i++) {
+            last = last * .55 + (Math.random() * 2 - 1) * .45;
+            data[i] = Math.random() < .004 ? (Math.random() * 2 - 1) : last;
+          }
+        }
+        if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(function () {});
+        return true;
+      }
+
+      function rand(from, to) { return from + Math.random() * (to - from); }
+
+      function envelope(at, peak, attack, length) {
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(.0001, at);
+        g.gain.exponentialRampToValueAtTime(peak, at + attack);
+        g.gain.exponentialRampToValueAtTime(.0001, at + length);
+        g.connect(out);
+        return g;
+      }
+
+      function rustle(delay, peak, length, type, from, to) {
+        var at = ctx.currentTime + delay;
+        var source = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
+        source.buffer = noise;
+        filter.type = type;
+        filter.frequency.setValueAtTime(from, at);
+        filter.frequency.exponentialRampToValueAtTime(to, at + length);
+        source.connect(filter);
+        filter.connect(envelope(at, peak, .006, length));
+        source.start(at, rand(0, .5));
+        source.stop(at + length + .02);
+      }
+
+      function tone(delay, peak, length, type, from, to, attack, cutoff) {
+        var at = ctx.currentTime + delay;
+        var osc = ctx.createOscillator(), filter = ctx.createBiquadFilter();
+        osc.type = type;
+        osc.frequency.setValueAtTime(from, at);
+        osc.frequency.exponentialRampToValueAtTime(to, at + length);
+        filter.type = 'lowpass';
+        filter.frequency.value = cutoff || 4000;
+        osc.connect(filter);
+        filter.connect(envelope(at, peak, attack || .005, length));
+        osc.start(at);
+        osc.stop(at + length + .02);
+      }
+
+      var api = {
+        /* a finger landing in foam: a low thump with a dry crunch on top */
+        press: function (force) {
+          if (!wake()) return;
+          tone(0, .5 * force + .15, .16, 'sine', rand(120, 160), 55);
+          rustle(0, .45 * force, .13, 'lowpass', rand(1800, 2600), 350);
+        },
+        /* one small creak of the material giving way while held */
+        creak: function (amount) {
+          if (!wake()) return;
+          rustle(0, .2 + .35 * amount, rand(.03, .06), 'bandpass', rand(900, 2600), rand(700, 1600));
+        },
+        /* the loading door: one dry ratchet step for each notch the emblem sinks, climbing as it goes */
+        notch: function (amount) {
+          if (!wake()) return;
+          rustle(0, .22 + .2 * amount, .035, 'bandpass', 900 + 1500 * amount, 700 + 1200 * amount);
+          tone(0, .06 + .05 * amount, .045, 'triangle', 150 + 170 * amount, 110 + 120 * amount);
+        },
+        /* all the way in: a latch catching, a low clunk with two crisp clicks */
+        ready: function () {
+          if (!wake()) return;
+          tone(0, .55, .16, 'sine', 190, 70);
+          rustle(0, .5, .05, 'highpass', 1800, 2800);
+          rustle(.085, .42, .045, 'highpass', 2600, 3800);
+          tone(.085, .2, .09, 'triangle', 620, 520);
+        },
+        /* the surface springing back */
+        release: function () {
+          if (!wake()) return;
+          rustle(0, .24, .14, 'bandpass', 600, rand(1600, 2200));
+          tone(0, .08, .09, 'sine', 90, 140);
+        },
+        /* a light tap on paper, for links and buttons */
+        tick: function () {
+          if (!wake()) return;
+          rustle(0, .3, .045, 'highpass', 2200, 3200);
+          tone(0, .07, .05, 'triangle', rand(280, 340), 200);
+        },
+        /* two soft reed notes and a breath of bellows. Browsers only allow this after a first click. */
+        squeeze: function () {
+          if (!wake() || ctx.state !== 'running') return;
+          [[0, 220], [0, 221.6], [.07, 330], [.07, 332]].forEach(function (n) {
+            tone(n[0], .11, .42, 'sawtooth', n[1], n[1] * 1.004, .06, 1500);
+          });
+          rustle(0, .14, .3, 'bandpass', 500, 1100);
+        }
+      };
+
+      /* Start the audio as the page loads: it plays straight away where the browser allows it. Where it does not,
+         the first click, tap or key press anywhere switches it on (iOS only unlocks when a touch ends). */
+      wake(true);
+      ['pointerdown', 'pointerup', 'keydown', 'touchend'].forEach(function (type) {
+        document.addEventListener(type, function () { wake(); }, { passive: true, capture: true });
+      });
+
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'pill sound';
+      function label() {
+        toggle.textContent = on ? 'Sound on' : 'Sound off';
+        toggle.setAttribute('aria-label', on ? 'Sound on, press to mute' : 'Sound off, press to unmute');
+      }
+      toggle.addEventListener('click', function () {
+        on = !on;
+        try { localStorage.setItem('studio-sound', on ? 'on' : 'off'); } catch (e) {}
+        label();
+        api.tick();
+      });
+      label();
+      if (Audio) document.body.appendChild(toggle);
+
+      document.addEventListener('click', function (event) {
+        var control = event.target.closest('a, button, summary');
+        if (control && control !== toggle && !control.classList.contains('knock')) api.tick();
+      });
+      /* both Say hello buttons, in the header and above the footer, breathe the same squeeze */
+      document.querySelectorAll('.brand__hello, .hello').forEach(function (hello) {
+        hello.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') api.squeeze(); });
+        hello.addEventListener('focus', api.squeeze);
+      });
+      /* pointing at a service makes the same paper tap as opening a question */
+      document.querySelectorAll('.offer__name').forEach(function (name) {
+        name.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') api.tick(); });
+      });
+
+      return api;
+    })();
+  </script>
+  <script>
+    /* The emblem behaves like a thick paper object: it leans towards the pointer,
+       squashes when pressed, can be pulled, and drops back into place. */
+    (function () {
+      var hero = document.querySelector('.hero');
+      var emblem = document.querySelector('.emblem');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var start = null;
+
+      /* Dents, as in foam or thick paper. Drawn on a canvas and trimmed to the emblem's shape.
+         - A quick tap leaves a small, shallow one. Holding sinks it deeper and wider.
+         - Every one has its own irregular outline, and deep ones crease the surface.
+         - Lifting springs it back a little; each new press lets the older ones recover,
+           nearby ones the most. */
+      var face = emblem.querySelector('.emblem__face');
+      var canvas = emblem.querySelector('.emblem__dents');
+      var paint = canvas.getContext('2d');
+      var dents = [];
+      var held = null;
+      var timer = null;
+      var SPRITE = 320;
+
+      function rand(from, to) { return from + Math.random() * (to - from); }
+
+      function surface() {
+        var c = document.createElement('canvas');
+        c.width = c.height = SPRITE;
+        return c;
+      }
+
+      function shape() {
+        var mid = SPRITE / 2, radius = SPRITE * .33;
+        var stretch = rand(.72, 1.05), a = rand(0, 6.3), b = rand(0, 6.3), lump = rand(.04, .11);
+        var tilt = rand(-.7, .7);
+
+        /* soft-edged outline: only the blurred shadow of an off-canvas blob lands on the mask */
+        var mask = surface(), m = mask.getContext('2d');
+        m.shadowColor = '#000';
+        m.shadowBlur = rand(8, 18);
+        m.shadowOffsetX = SPRITE * 2;
+        m.translate(mid - SPRITE * 2, mid);
+        m.rotate(tilt);
+        m.beginPath();
+        for (var t = 0; t < 6.3; t += .15) {
+          var r = radius * (1 + Math.sin(t * 2 + a) * lump + Math.sin(t * 3 + b) * lump * .6);
+          m.lineTo(Math.cos(t) * r * stretch, Math.sin(t) * r);
+        }
+        m.closePath();
+        m.fill();
+
+        /* lit from the top left: shaded on that side, bright on the far wall */
+        var sprite = surface(), c = sprite.getContext('2d');
+        function wash(x, y, from, to, stops) {
+          var g = c.createRadialGradient(x, y, from, x, y, to);
+          stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+          c.fillStyle = g;
+          c.fillRect(0, 0, SPRITE, SPRITE);
+        }
+        wash(mid + rand(30, 55), mid + rand(40, 65), 30, 220, [[0, 'rgba(45,35,25,.12)'], [.45, 'rgba(45,35,25,.36)'], [1, 'rgba(45,35,25,1)']]);
+        wash(mid - rand(35, 55), mid - rand(40, 65), 100, 235, [[0, 'rgba(255,255,255,0)'], [.45, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,1)']]);
+        c.globalCompositeOperation = 'destination-in';
+        c.drawImage(mask, 0, 0);
+        return sprite;
+      }
+
+      function creaseLines() {
+        var lines = [];
+        for (var i = Math.round(rand(2, 5)); i > 0; i--) {
+          lines.push({ angle: rand(0, 6.3), from: rand(.25, .3), length: rand(.07, .17), bend: rand(-.3, .3) });
+        }
+        return lines;
+      }
+
+      function line(d, crease, shift, colour) {
+        var a = crease.angle, start = d.size * crease.from, end = start + d.size * crease.length;
+        paint.strokeStyle = colour;
+        paint.beginPath();
+        paint.moveTo(d.x + Math.cos(a) * start + shift, d.y + Math.sin(a) * start + shift);
+        paint.quadraticCurveTo(
+          d.x + Math.cos(a + crease.bend) * (start + end) / 2 + shift,
+          d.y + Math.sin(a + crease.bend) * (start + end) / 2 + shift,
+          d.x + Math.cos(a) * end + shift, d.y + Math.sin(a) * end + shift);
+        paint.stroke();
+      }
+
+      function drawDents() {
+        paint.globalCompositeOperation = 'source-over';
+        paint.clearRect(0, 0, canvas.width, canvas.height);
+        dents.forEach(function (d) {
+          var size = d.size * (.72 + .28 * d.depth);
+          paint.globalAlpha = Math.min(1, d.depth);
+          paint.drawImage(d.sprite, d.x - size / 2, d.y - size / 2, size, size);
+          paint.globalAlpha = Math.max(0, Math.min(1, (d.depth - .4) * 1.8));
+          paint.lineWidth = 3;
+          paint.lineCap = 'round';
+          d.creases.forEach(function (crease) {
+            line(d, crease, 0, 'rgba(60,45,30,.3)');
+            line(d, crease, 3, 'rgba(255,255,255,.95)');
+          });
+        });
+        paint.globalAlpha = 1;
+        paint.globalCompositeOperation = 'destination-in';
+        paint.drawImage(face, 0, 0, canvas.width, canvas.height);
+      }
+
+      /* one stop-motion frame */
+      function step() {
+        var moving = false;
+        if (held) {
+          var sunk = 1 - Math.exp(-(Date.now() - held.since) / 450);
+          /* creaks thin out as the material stops giving */
+          if (sunk > .2 && sunk < .92 && Math.random() < .7 - sunk * .5) window.studioSound.creak(sunk);
+          held.target = Math.min(1, held.force + (1 - held.force) * sunk);
+          held.size = held.base * (1 + .55 * sunk);
+          moving = true;
+        }
+        dents.forEach(function (d) {
+          var gap = d.target - d.depth;
+          if (Math.abs(gap) > .01) { d.depth += gap * .5; moving = true; }
+          else d.depth = d.target;
+        });
+        dents = dents.filter(function (d) { return d === held || d.depth > .08; });
+        drawDents();
+        if (!moving) { clearInterval(timer); timer = null; }
+      }
+
+      function run() { if (!timer) timer = setInterval(step, 80); }
+
+      function press(event) {
+        var box = canvas.getBoundingClientRect();
+        var x = (event.clientX - box.left) / box.width * canvas.width;
+        var y = (event.clientY - box.top) / box.height * canvas.height;
+
+        dents.forEach(function (d) {
+          var near = Math.hypot(d.x - x, d.y - y) < 230;
+          d.target *= near ? rand(.3, .45) : rand(.6, .75);
+          if (d.target < .1) d.target = 0;
+        });
+
+        /* pens and some touch screens report real pressure; a mouse does not */
+        var force = event.pointerType === 'pen' && event.pressure ? .3 + event.pressure * .5 : rand(.42, .6);
+        var base = rand(170, 230);
+        held = { x: x, y: y, since: Date.now(), force: force, base: base, size: base,
+                 depth: force * .7, target: force, sprite: shape(), creases: creaseLines() };
+        dents.push(held);
+        window.studioSound.press(force);
+        drawDents();
+        run();
+      }
+
+      function lift() {
+        if (!held) return;
+        held.target *= .86;
+        held.released = Date.now();
+        held = null;
+        run();
+        heal();
+      }
+
+      /* Every mark smooths itself out a couple of seconds after the finger leaves. Marks made by knocking
+         wait at the loading door, so they are still there as the page arrives. */
+      var healing = null;
+      function heal() {
+        if (healing) return;
+        healing = setInterval(function () {
+          var waiting = document.documentElement.classList.contains('is-loading'), now = Date.now();
+          dents.forEach(function (d) {
+            if (d === held) return;
+            if (waiting) d.released = now;
+            else if (now - d.released > 2200) d.target = d.target > .12 ? d.target * .75 : 0;
+          });
+          run();
+          if (!dents.length) { clearInterval(healing); healing = null; }
+        }, 160);
+      }
+
+      function set(name, value) { emblem.style.setProperty(name, value); }
+      function clamp(v, max) { return Math.max(-max, Math.min(max, v)); }
+
+      function lean(event) {
+        if (still.matches || event.pointerType === 'touch') return;
+        var box = emblem.getBoundingClientRect();
+        set('--px', clamp((event.clientX - box.left - box.width / 2) / box.width, 1).toFixed(2));
+        set('--py', clamp((event.clientY - box.top - box.height / 2) / box.height, 1).toFixed(2));
+      }
+
+      hero.addEventListener('pointermove', function (event) {
+        lean(event);
+        if (!start) return;
+        /* resists more the further it is pulled */
+        set('--dx', (90 * Math.tanh((event.clientX - start.x) / 220)).toFixed(1) + 'px');
+        set('--dy', (90 * Math.tanh((event.clientY - start.y) / 220)).toFixed(1) + 'px');
+      });
+      hero.addEventListener('pointerleave', function () { set('--px', 0); set('--py', 0); });
+
+      emblem.addEventListener('pointerdown', function (event) {
+        start = { x: event.clientX, y: event.clientY };
+        press(event);
+        emblem.setPointerCapture(event.pointerId);
+        emblem.classList.remove('is-dropped');
+        emblem.classList.add('is-pressed');
+      });
+
+      function release() {
+        if (!start) return;
+        start = null;
+        lift();
+        window.studioSound.release();
+        set('--dx', '0px');
+        set('--dy', '0px');
+        emblem.classList.remove('is-pressed');
+        emblem.classList.add('is-dropped');
+      }
+      emblem.addEventListener('pointerup', release);
+      emblem.addEventListener('pointercancel', release);
+      emblem.addEventListener('lostpointercapture', release);
+
+      /* At the loading door the whole emblem is pushed in: the same dent, creak and sound as on the page,
+         while the paper sinks frame by frame until it sits flat. A press that misses still lands on it. */
+      var tilt = emblem.querySelector('.emblem__tilt'), sinking = 0;
+      window.studioEmblem = {
+        sink: function (x, y, bottomedOut) {
+          var box = emblem.getBoundingClientRect(), since = Date.now(), frame = 0;
+          if (!(x > box.left && x < box.right && y > box.top && y < box.bottom)) {
+            x = box.left + box.width * rand(.2, .32);
+            y = box.top + box.height * rand(.3, .7);
+          }
+          lift();
+          press({ clientX: x, clientY: y });
+          emblem.classList.remove('is-dropped');
+          emblem.classList.add('is-pressed');
+          clearInterval(sinking);
+          sinking = setInterval(function () {
+            var t = Math.min(1, (Date.now() - since) / 1100), deep = 1 - (1 - t) * (1 - t);
+            set('--depth', (1 - .95 * deep).toFixed(2));
+            tilt.style.scale = (1 - .08 * deep).toFixed(3);
+            if (t < 1 && ++frame % 2 === 0) window.studioSound.notch(t);
+            if (t === 1) { clearInterval(sinking); bottomedOut(); }
+          }, 80);
+        },
+        rise: function () {
+          clearInterval(sinking);
+          lift();
+          window.studioSound.release();
+          emblem.style.removeProperty('--depth');
+          tilt.style.scale = '';
+          emblem.classList.remove('is-pressed');
+          emblem.classList.add('is-dropped');
+        }
+      };
+    })();
+  </script>
+  <script>
+    /* Client stickers: pick one up, move it about, drop it. */
+    (function () {
+      var hero = document.querySelector('.hero');
+      var top = 5; /* above the hover layer in the stylesheet */
+      Array.prototype.forEach.call(document.querySelectorAll('.sticker'), function (sticker) {
+        var from = null, x = 0, y = 0, box, bounds;
+        sticker.addEventListener('pointerdown', function (event) {
+          event.preventDefault();
+          sticker.focus({ preventScroll: true, focusVisible: false }); /* shows the name on touch screens */
+          from = { x: event.clientX - x, y: event.clientY - y };
+          box = sticker.getBoundingClientRect();
+          bounds = hero.getBoundingClientRect();
+          from.minX = x + bounds.left - box.left; from.maxX = x + bounds.right - box.right;
+          from.minY = y + bounds.top - box.top; from.maxY = y + bounds.bottom - box.bottom;
+          sticker.setPointerCapture(event.pointerId);
+          /* lands on top of the pile; moving it in the document instead would replay its entrance
+             animation (it vanishes) and drop the drag */
+          sticker.style.zIndex = ++top;
+          sticker.classList.add('is-held');
+          window.studioSound.tick();
+        });
+        sticker.addEventListener('pointermove', function (event) {
+          if (!from) return;
+          x = Math.max(from.minX, Math.min(from.maxX, event.clientX - from.x));
+          y = Math.max(from.minY, Math.min(from.maxY, event.clientY - from.y));
+          sticker.style.translate = x + 'px ' + y + 'px';
+        });
+        function drop() {
+          if (!from) return;
+          from = null;
+          sticker.classList.remove('is-held');
+          window.studioSound.release();
+        }
+        sticker.addEventListener('pointerup', drop);
+        sticker.addEventListener('pointercancel', drop);
+        sticker.addEventListener('lostpointercapture', drop);
+        /* a new screen width means a new layout, so moved stickers go back to their places */
+        var width = window.innerWidth;
+        window.addEventListener('resize', function () {
+          if (window.innerWidth === width) return;
+          width = window.innerWidth;
+          x = y = 0;
+          sticker.style.translate = '';
+        });
+      });
+    })();
+  </script>
+  <script>
+    /* Swipe file: the button rides the cursor over the empty space between cards. */
+    (function () {
+      var section = document.querySelector('.swipe');
+      var go = section.querySelector('.swipe__go');
+      var title = section.querySelector('.swipe__title');
+      /* The title belongs to the middle of the section only: below the top row of cards, above the last,
+         and never while the hero or the next section is still on screen. */
+      var canvas = section.querySelector('.swipe__canvas');
+      function placeTitle() {
+        var cards = canvas.getBoundingClientRect(), word = title.getBoundingClientRect();
+        var reached = (word.top + word.height / 2 - cards.top) / cards.height; /* 0 at the top of the cards, 1 at the foot */
+        var gap = parseFloat(getComputedStyle(section).marginTop);
+        var heroGone = cards.top - gap <= document.querySelector('.nav').offsetHeight;
+        var nextNotYet = cards.bottom + gap >= window.innerHeight;
+        title.classList.toggle('is-away', reached < .27 || reached > .73 || !heroGone || !nextNotYet);
+      }
+      window.addEventListener('scroll', placeTitle, { passive: true });
+      window.addEventListener('resize', placeTitle);
+      placeTitle();
+      var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      /* The button follows the mouse over empty space, and turns red once the mouse rests.
+         Touch screens and keyboards keep an ordinary button. */
+      var at = null, rest = 0;
+      function hide() { clearTimeout(rest); go.classList.remove('is-following', 'is-resting'); }
+      function follow(target) {
+        if (!mouse.matches || !at) return;
+        if (!target || !section.contains(target) || target.closest('.shot')) { hide(); return; }
+        go.style.left = at.x + 'px';
+        go.style.top = at.y + 'px';
+        go.classList.add('is-following');
+      }
+      section.addEventListener('pointermove', function (event) {
+        at = { x: event.clientX, y: event.clientY };
+        go.classList.remove('is-resting');
+        clearTimeout(rest);
+        follow(event.target);
+        rest = setTimeout(function () { if (go.classList.contains('is-following')) go.classList.add('is-resting'); }, 260);
+      });
+      section.addEventListener('pointerleave', function () { at = null; hide(); });
+      window.addEventListener('scroll', function () { if (at) follow(document.elementFromPoint(at.x, at.y)); }, { passive: true });
+      section.addEventListener('click', function (event) {
+        if (!mouse.matches || event.target.closest('a')) return;
+        go.click(); /* anywhere in the section, cards included: press the real link, so the browser itself navigates */
+      });
+      go.addEventListener('focus', function () { go.style.left = go.style.top = ''; });
+      /* leaving for the swipe file: the page fades first, so it is one smooth move both ways */
+      go.addEventListener('click', function (e) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault(); document.documentElement.classList.add('is-leaving');
+        setTimeout(function () { try { window.location.href = go.getAttribute('href'); } catch (x) { document.documentElement.classList.remove('is-leaving'); } }, 320);
+      });
+      window.addEventListener('pageshow', function () { document.documentElement.classList.remove('is-leaving'); });
+    })();
+  </script>
+  <script>
+    /* Loading intro, about three seconds, then the door. The emblem stays exactly where it will live: first it
+       develops out of the dark grain by grain, like a print coming up, then the paper lifts off the
+       page (its thickness and shadow grow), and the rest of the site arrives around it. */
+    (function () {
+      var page = document.documentElement;
+      if (!page.classList.contains('is-loading')) { page.classList.add('is-fading-in'); return; } /* no intro this time: just fade the page in */
+      var emblem = document.querySelector('.emblem');
+      var face = emblem.querySelector('.emblem__face');
+      var shadow = emblem.querySelector('.emblem__shadow');
+      var edges = emblem.querySelectorAll('.emblem__edge');
+      var canvas = null, timer = 0, done = false;
+      /* milliseconds: a breath of dark, the print develops, the paper lifts, a short hold */
+      var FRAME = 80, DEVELOP = [200, 2300], LIFT = [1900, 2900], END = 3000;
+
+      function span(time, range) { var t = Math.max(0, Math.min(1, (time - range[0]) / (range[1] - range[0]))); return t * t * (3 - 2 * t); }
+
+      /* for every point of the picture, the moment (0 to 1) at which it shows: soft blotches like ink
+         taking to paper, fine grain on top, and a slight lean from the middle outwards */
+      function order(w, h) {
+        function lattice(step) {
+          var cols = Math.ceil(w / step) + 2, values = [], i;
+          for (i = 0; i < cols * (Math.ceil(h / step) + 2); i++) values.push(Math.random());
+          return function (x, y) {
+            var gx = x / step, gy = y / step, ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy, o = iy * cols + ix;
+            var top = values[o] + (values[o + 1] - values[o]) * fx, foot = values[o + cols] + (values[o + cols + 1] - values[o + cols]) * fx;
+            return top + (foot - top) * fy;
+          };
+        }
+        var wide = lattice(70), small = lattice(14), out = new Float32Array(w * h), x, y, low = 1, high = 0, v, i;
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          v = .42 * wide(x, y) + .2 * small(x, y) + .2 * Math.random() + .18 * Math.hypot(x / w - .5, y / h - .5) * 1.4;
+          out[y * w + x] = v;
+          if (v < low) low = v;
+          if (v > high) high = v;
+        }
+        for (i = 0; i < out.length; i++) out[i] = (out[i] - low) / (high - low);
+        return out;
+      }
+
+      var door = null, holding = null, down_all_the_way = false;
+
+      /* the print is fully up: hold here and ask to be let in */
+      function ask() {
+        if (door || done) return;
+        window.studioAtTheDoor = true;
+        clearTimeout(timer);
+        if (canvas) canvas.remove();
+        emblem.style.removeProperty('--depth');
+        shadow.style.opacity = '';
+        Array.prototype.forEach.call(edges, function (edge) { edge.style.opacity = ''; });
+        page.classList.add('is-knocking');
+        door = document.createElement('button');
+        door.type = 'button';
+        door.className = 'knock';
+        door.setAttribute('aria-live', 'polite');
+        door.textContent = 'Press and hold';
+        document.body.appendChild(door);
+        place();
+        door.addEventListener('click', function (event) { if (event.detail === 0) finish(); }); /* screen readers, which cannot hold */
+      }
+
+      function place() {
+        if (!door) return;
+        var foot = emblem.getBoundingClientRect().bottom;
+        door.style.top = Math.min(window.innerHeight - 64, foot + (window.innerHeight - foot) * .2) + 'px'; /* a fifth of the way down the space under the emblem */
+      }
+
+      /* press, hold until the emblem is all the way down, let go. `by` is the finger, mouse or key holding it. */
+      function hold(by, x, y) {
+        if (done || holding !== null) return;
+        ask();
+        holding = by;
+        down_all_the_way = false;
+        door.textContent = 'Keep holding';
+        window.studioEmblem.sink(x, y, ready);
+      }
+      /* all the way down: heard, seen and, on phones that can, felt */
+      function ready() {
+        down_all_the_way = true;
+        door.textContent = 'Now release';
+        door.classList.add('is-ready');
+        emblem.classList.add('is-set');
+        window.studioSound.ready();
+        if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate(18); } catch (e) {}
+      }
+      function letGo(by, meant) {
+        if (done || holding === null || by !== holding) return;
+        holding = null;
+        window.studioEmblem.rise();
+        door.classList.remove('is-ready');
+        emblem.classList.remove('is-set');
+        if (meant && down_all_the_way) finish();
+        else door.textContent = 'Press and hold'; /* let go too soon: it springs back */
+      }
+
+      /* only the emblem takes the press: its round outline, not the space around it */
+      function onEmblem(event) {
+        var box = emblem.getBoundingClientRect();
+        return Math.hypot((event.clientX - box.left) / box.width * 2 - 1, (event.clientY - box.top) / box.height * 2 - 1) <= 1;
+      }
+      function down(event) {
+        if (event.button === 0 && onEmblem(event)) hold(event.pointerId, event.clientX, event.clientY);
+      }
+      function over(event) { page.classList.toggle('is-over-emblem', !!door && onEmblem(event)); }
+      function up(event) { letGo(event.pointerId, true); }
+      function cancel(event) { letGo(event.pointerId, false); }
+      function away() { letGo(holding, false); }
+      function menu(event) { event.preventDefault(); } /* a long press must not open the phone's menu */
+      function key(event) {
+        if (event.key === 'Escape') { away(); finish(); }
+        else if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) hold(event.key, -1, -1);
+        }
+      }
+      function keyUp(event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); letGo(event.key, true); }
+      }
+
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        page.classList.remove('is-loading', 'is-knocking');
+        if (door) door.remove();
+        window.removeEventListener('resize', place);
+        page.classList.add('is-arriving');
+        if (canvas) canvas.remove();
+        emblem.style.removeProperty('--depth');
+        shadow.style.opacity = '';
+        Array.prototype.forEach.call(edges, function (edge) { edge.style.opacity = ''; });
+        window.removeEventListener('pointerdown', down);
+        window.removeEventListener('pointermove', over);
+        page.classList.remove('is-over-emblem');
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', cancel);
+        window.removeEventListener('blur', away);
+        window.removeEventListener('contextmenu', menu);
+        window.removeEventListener('keydown', key);
+        window.removeEventListener('keyup', keyUp);
+        setTimeout(function () { page.classList.remove('is-arriving'); }, 1900);
+      }
+
+      function play() {
+        if (done || door || !page.classList.contains('is-loading')) return;
+        window.scrollTo(0, 0);
+        var W = face.width || 1000, w = 500, h = 451;
+        canvas = document.createElement('canvas');
+        canvas.className = 'emblem__develop';
+        canvas.width = 1000; canvas.height = 902;
+        var paint = canvas.getContext('2d');
+        var mask = document.createElement('canvas');
+        mask.width = w; mask.height = h;
+        var ink = mask.getContext('2d');
+        if (!paint || !ink || !W) { ask(); return; }
+        var pixels = ink.createImageData(w, h), moment = order(w, h);
+        face.parentNode.appendChild(canvas);
+        emblem.style.setProperty('--depth', 0);
+
+        var start = Date.now();
+        (function frame() {
+          var time = Date.now() - start;
+          if (time >= END) { ask(); return; }
+          /* the threshold sweeps through the moments; the soft band keeps the arrival gentle */
+          var soft = .3, level = span(time, DEVELOP) * (1 + soft), a = pixels.data, i;
+          for (i = 0; i < moment.length; i++) a[i * 4 + 3] = Math.max(0, Math.min(1, (level - moment[i]) / soft)) * 255;
+          ink.putImageData(pixels, 0, 0);
+          paint.globalCompositeOperation = 'copy';
+          paint.drawImage(mask, 0, 0, 1000, 902);
+          paint.globalCompositeOperation = 'source-in';
+          paint.drawImage(face, 0, 0, 1000, 902);
+          var lift = span(time, LIFT);
+          emblem.style.setProperty('--depth', lift.toFixed(3));
+          shadow.style.opacity = (.26 * lift).toFixed(3);
+          Array.prototype.forEach.call(edges, function (edge) { edge.style.opacity = Math.min(1, lift * 2).toFixed(2); });
+          timer = setTimeout(frame, FRAME);
+        }());
+      }
+
+      window.addEventListener('pointerdown', down);
+      window.addEventListener('pointermove', over);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', cancel);
+      window.addEventListener('blur', away);
+      window.addEventListener('contextmenu', menu);
+      window.addEventListener('keydown', key);
+      window.addEventListener('keyup', keyUp);
+      window.addEventListener('resize', place);
+      (face.decode ? face.decode() : Promise.resolve()).then(play, play);
+    })();
+  </script>
+  <script>
+    /* What we do: the name you point at, tab to or tap brings up its picture and description. */
+    (function () {
+      var section = document.querySelector('.offer');
+      if (!section) return;
+      var names = section.querySelectorAll('.offer__name'), shots = section.querySelectorAll('.offer__shot'), texts = section.querySelectorAll('.offer__text');
+      function show(n) {
+        names.forEach(function (name, i) {
+          [name, shots[i], texts[i]].forEach(function (el) { el.classList.toggle('is-on', i === n); });
+          name.setAttribute('aria-pressed', i === n);
+        });
+      }
+      names.forEach(function (name, i) {
+        ['pointerenter', 'focus', 'click'].forEach(function (type) { name.addEventListener(type, function () { show(i); }); });
+      });
+      section.classList.add('is-live');
+    }());
+  </script>
+  <script>
+    /* Paper lettering. A shape becomes a distance field, so two shapes can be blended smoothly,
+       and is then drawn as layered paper: soft shadow, a few layers of edge, the face on top. */
+    window.studioPaper = function (canvas, W, H, look) {
+      look = look || {};
+      var ctx = canvas.getContext('2d'), PAD = 16;
+      canvas.width = W + PAD + 60; canvas.height = H + PAD + 66;
+      function sheet() { var c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+      var shape = sheet(), edge = sheet(), face = sheet(), shade = sheet();
+
+      /* squared distance to the nearest set pixel, one line at a time (Felzenszwalb and Huttenlocher) */
+      function pass(f, n, out, v, z) {
+        var k = 0, q, s;
+        v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+        for (q = 1; q < n; q++) {
+          s = (f[q] + q * q - f[v[k]] - v[k] * v[k]) / (2 * q - 2 * v[k]);
+          while (s <= z[k]) { k--; s = (f[q] + q * q - f[v[k]] - v[k] * v[k]) / (2 * q - 2 * v[k]); }
+          v[++k] = q; z[k] = s; z[k + 1] = 1e20;
+        }
+        for (q = 0, k = 0; q < n; q++) { while (z[k + 1] < q) k++; out[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; }
+      }
+      function distance(mask, want) {
+        var g = new Float64Array(W * H), len = Math.max(W, H), x, y;
+        var f = new Float64Array(len), out = new Float64Array(len), v = new Int32Array(len), z = new Float64Array(len + 1);
+        for (x = 0; x < W * H; x++) g[x] = mask[x] === want ? 0 : 1e10;
+        for (x = 0; x < W; x++) {
+          for (y = 0; y < H; y++) f[y] = g[y * W + x];
+          pass(f, H, out, v, z);
+          for (y = 0; y < H; y++) g[y * W + x] = out[y];
+        }
+        for (y = 0; y < H; y++) {
+          for (x = 0; x < W; x++) f[x] = g[y * W + x];
+          pass(f, W, out, v, z);
+          for (x = 0; x < W; x++) g[y * W + x] = out[x];
+        }
+        return g;
+      }
+      /* paint(context) draws the shape; the result is its signed distance field */
+      function field(paint) {
+        var c = sheet().getContext('2d');
+        paint(c);
+        var data = c.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H), i;
+        for (i = 0; i < W * H; i++) mask[i] = data[i * 4 + 3] > 127 ? 1 : 0;
+        var outside = distance(mask, 1), inside = distance(mask, 0), d = new Float32Array(W * H);
+        for (i = 0; i < W * H; i++) d[i] = mask[i] ? .5 - Math.sqrt(inside[i]) : Math.sqrt(outside[i]) - .5;
+        return d;
+      }
+      function tint(target, fill) {
+        var c = target.getContext('2d');
+        c.globalCompositeOperation = 'copy';
+        c.drawImage(shape, 0, 0);
+        c.globalCompositeOperation = 'source-in';
+        fill(c);
+        c.globalCompositeOperation = 'source-over';
+      }
+      function colour(value) { return function (c) { c.fillStyle = value; c.fillRect(0, 0, W, H); }; }
+      /* px and py, about -0.5 to 0.5, move the thickness and shadow like a fixed light */
+      function compose(px, py) {
+        var ex = 3.6 - px * 2, ey = 4 - py * 2, i;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var far = look.lift || 13;
+        ctx.globalAlpha = look.shadow || .28; ctx.drawImage(shade, PAD + ex * far, PAD + ey * far); ctx.globalAlpha = 1;
+        for (i = look.depth || 6; i > 0; i--) ctx.drawImage(edge, PAD + ex * i, PAD + ey * i);
+        ctx.drawImage(face, PAD, PAD);
+      }
+      function draw(d, paper) {
+        var c = shape.getContext('2d'), img = c.createImageData(W, H), a = img.data, i;
+        for (i = 0; i < W * H; i++) a[i * 4 + 3] = d[i] < -.5 ? 255 : d[i] > .5 ? 0 : (.5 - d[i]) * 255;
+        c.putImageData(img, 0, 0);
+        tint(edge, colour(look.edge || '#97928a'));
+        tint(shade, colour('#000'));
+        tint(face, function (f) {
+          /* a solid patch of the emblem's paper, printed over with ink on light backgrounds */
+          if (paper && paper.naturalWidth) f.drawImage(paper, 250, 70, 370, 260, 0, 0, W, H);
+          else colour('#f5f4f0')(f);
+          if (look.ink) { f.globalAlpha = look.cover; colour(look.ink)(f); f.globalAlpha = 1; }
+        });
+      }
+      return { field: field, draw: draw, compose: compose };
+    };
+  </script>
+  <script>
+    /* Our numbers. One big paper number, made like the hero emblem, that reshapes into the next as you
+       scroll. Each number is turned into a distance field, so any two shapes can be blended smoothly;
+       the blend is then drawn as layered paper, in a few stop-motion frames. */
+    (function () {
+      var section = document.querySelector('.wrapped');
+      if (!section) return;
+      var items = section.querySelectorAll('.wrapped__list li');
+      var canvas = section.querySelector('canvas');
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var paper = new Image(), fields = [], now = null, index = -1, timer = 0, px = 0, py = 0;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var sheets = window.studioPaper(canvas, 1000, 420);
+      var W = 1000, H = 420;
+      function compose() { sheets.compose(px, py); }
+      function draw(d) { sheets.draw(d, paper); compose(); }
+      function field(text) {
+        return sheets.field(function (c) {
+          var size = 440;
+          function font() { c.font = '700 ' + size + 'px Allo, system-ui, sans-serif'; }
+          font();
+          size = Math.min(size, size * (W - 80) / c.measureText(text).width);
+          font();
+          var m = c.measureText(text);
+          c.textAlign = 'center';
+          c.fillText(text, W / 2, H / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+        });
+      }
+
+      function morph(to) {
+        clearTimeout(timer);
+        var from = now, target = fields[to], frames = still.matches || !from ? 1 : 9, step = 0;
+        (function frame() {
+          var t = ++step / frames, e = t * t * (3 - 2 * t), swell = Math.sin(Math.PI * t) * 7;
+          var mix = new Float32Array(W * H), i;
+          for (i = 0; i < W * H; i++) mix[i] = step === frames ? target[i] : from[i] + (target[i] - from[i]) * e - swell;
+          now = mix;
+          draw(mix);
+          if (step < frames) timer = setTimeout(frame, 75);
+        }());
+      }
+      function show(n) {
+        if (n === index) return;
+        index = n;
+        items.forEach(function (li, i) { li.classList.toggle('is-on', i === n); });
+        morph(n);
+      }
+      function onScroll() {
+        var box = section.getBoundingClientRect(), stage = section.firstElementChild;
+        var top = parseFloat(getComputedStyle(stage).top) || 0;
+        var through = (top - box.top) / Math.max(1, box.height - stage.offsetHeight);
+        show(Math.max(0, Math.min(items.length - 1, Math.floor(through * items.length))));
+      }
+
+      function start() {
+        fields = Array.prototype.map.call(items, function (li) { return field(li.querySelector('.wrapped__n').textContent); });
+        section.classList.add('is-live');
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+        section.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          px = e.clientX / window.innerWidth - .5; py = e.clientY / window.innerHeight - .5;
+          canvas.style.setProperty('--px', px.toFixed(2)); canvas.style.setProperty('--py', py.toFixed(2));
+          compose();
+        });
+      }
+      var ready = document.fonts ? document.fonts.load('700 100px Allo').catch(function () {}) : Promise.resolve();
+      ready.then(function () {
+        paper.onload = paper.onerror = start;
+        paper.src = 'assets/emblem-paper.png';
+      });
+    }());
+  </script>
+  <script>
+    /* Client messages: each arrives from its own side once the section is in view. */
+    (function () {
+      var section = document.querySelector('.voices');
+      if (!section || !('IntersectionObserver' in window)) return;
+      section.classList.add('is-waiting');
+      var watch = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        section.classList.remove('is-waiting');
+        section.classList.add('is-in');
+        watch.disconnect();
+      }, { threshold: .3, rootMargin: '0px 0px -8% 0px' });
+      watch.observe(section.querySelector('.chat') || section); /* start when the messages themselves are on screen */
+    })();
+  </script>
+  <script>
+    /* Team cutouts: they drop in as the section comes into view. */
+    (function () {
+      var section = document.querySelector('.team');
+      if (!section) return;
+      /* the name and role pills ride just above the cursor while it is on a person */
+      Array.prototype.forEach.call(section.querySelectorAll('.cutout'), function (cutout) {
+        cutout.addEventListener('pointermove', function (event) {
+          if (event.pointerType === 'touch') return;
+          var box = cutout.getBoundingClientRect();
+          cutout.style.setProperty('--x', ((event.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+          cutout.style.setProperty('--y', ((event.clientY - box.top) / box.height * 100).toFixed(1) + '%');
+        });
+        cutout.addEventListener('pointerleave', function () {
+          cutout.blur(); /* a click must not leave the pills behind */
+        });
+      });
+      if (!('IntersectionObserver' in window)) return;
+      section.classList.add('is-waiting');
+      var watch = new IntersectionObserver(function (entries) {
+        /* Most of the table, or half a screenful of it: stacked on a phone or a sideways screen it is
+           taller than the window, so most of it can never be in view at once. */
+        var seen = entries[0];
+        if (!seen.isIntersecting || (seen.intersectionRatio < .6 && seen.intersectionRect.height < window.innerHeight * .5)) return;
+        section.classList.remove('is-waiting');
+        section.classList.add('is-in');
+        watch.disconnect();
+      }, { threshold: [0, .05, .1, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6], rootMargin: '0px 0px -6% 0px' });
+      watch.observe(section.querySelector('.team__table') || section); /* start when the people themselves are on screen */
+    })();
+  </script>
+  <script>
+    /* The end of the page: the dark sheet takes the menu up with it. */
+    (function () {
+      var under = document.querySelector('.under'), main = document.getElementById('main'), nav = document.querySelector('.nav');
+      if (!under) return;
+      function onScroll() {
+        var bottom = main.getBoundingClientRect().bottom;
+        nav.style.translate = bottom < nav.offsetHeight ? '0 ' + Math.round(bottom - nav.offsetHeight) + 'px' : '';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      /* the keyboard can reach the links while they are still covered, so bring them out */
+      under.addEventListener('focusin', function (event) {
+        if (event.target.matches(':focus-visible')) window.scrollTo(0, document.documentElement.scrollHeight);
+      });
+      onScroll();
+    }());
+  </script>
+  <script>
+    /* On small screens the light section is taller than the window, so after it is uncovered
+       it has to scroll on to its end. */
+    (function () {
+      var under = document.querySelector('.under');
+      if (!under) return;
+      function fit() { under.style.bottom = Math.min(0, window.innerHeight - under.offsetHeight) + 'px'; }
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(under);
+      fit();
+    }());
+  </script>
+
+  <script>
+    /* The services picture: the pattern from the brief, drawn as fine lines. It never changes shape; each
+       service only changes how its lines connect and move (what lights up, what travels along the lines,
+       a small bend that keeps every join in place). Lines are the pattern's own: vertical, horizontal and
+       the 30 and 60 degree ones, repeating every 525 x 303 units. */
+    (function () {
+      var media = document.querySelector('.offer__media');
+      if (!media) return;
+      var cv = media.querySelector('.offer__mesh'), shots = media.querySelectorAll('.offer__shot');
+      if (!cv || !cv.getContext) return;
+      var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+      var ss = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+      var mix = function (a, b, t) { return a + (b - a) * t; };
+      var hash = function (n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+
+      /* one repeat of the pattern, as line segments */
+      var CELL = [[38,245,38,296],[300,94,300,144],[38,-7,125,43],[300,144,388,195],[38,94,125,43],[300,245,388,195],[38,94,38,144],[300,245,300,296],[38,144,38,195],[300,-7,300,43],[38,195,125,245],[300,43,388,94],[38,195,125,144],[300,43,388,-7],[38,195,38,245],[300,43,300,94],[125,245,125,296],[388,94,388,144],[125,-7,125,43],[388,144,388,195],[125,43,213,94],[388,195,475,245],[125,43,213,-7],[388,195,475,144],[125,43,125,94],[388,195,388,245],[125,94,125,144],[388,245,388,296],[125,144,213,144],[388,296,475,296],[213,245,300,245],[475,94,563,94],[213,-7,300,43],[475,144,563,195],[213,94,300,43],[475,245,563,195],[415,40,478,149],[472,240,535,349],[209,88,272,197],[153,192,216,301],[448,-10,385,99],[303,139,241,247],[186,141,123,249],[41,-13,-22,96]], PW = 525, PH = 303, OX = 125.2, OY = 42.8, K = 1.25 / PW;
+      var FAM = { H: 0, V: 1, D30: 2, D150: 3, E60: 4, E120: 5 };
+      function family(dx, dy) {
+        var a = ((Math.atan2(dy, dx) * 180 / Math.PI) % 180 + 180) % 180, best = 0, bd = 1e9, ang = [0, 90, 30, 150, 60, 120];
+        for (var i = 0; i < 6; i++) { var d = Math.min(Math.abs(a - ang[i]), 180 - Math.abs(a - ang[i])); if (d < bd) { bd = d; best = i; } }
+        return best;
+      }
+      var pieces = [], segList = [];                      /* pieces: [x0, y0, x1, y1, family, segment, k, n] in card units, -1..1 */
+      for (var a = -3; a <= 3; a++) for (var b = -4; b <= 4; b++) CELL.forEach(function (s) {
+        var x0 = (s[0] - OX + a * PW) * K, y0 = (s[1] - OY + b * PH) * K, x1 = (s[2] - OX + a * PW) * K, y1 = (s[3] - OY + b * PH) * K;
+        var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+        if (Math.abs(mx) > 1.3 || Math.abs(my) > 1.3) return;
+        var fam = family(s[2] - s[0], s[3] - s[1]), len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.ceil(len / .035));
+        var sid = segList.length; segList.push([x0, y0, x1, y1, len]);
+        for (var k = 0; k < n; k++) pieces.push([mix(x0, x1, k / n), mix(y0, y1, k / n), mix(x0, x1, (k + 1) / n), mix(y0, y1, (k + 1) / n), fam, sid, k, n]);
+      });
+      var NP = pieces.length, BX0 = new Float32Array(NP), BY0 = new Float32Array(NP), BX1 = new Float32Array(NP), BY1 = new Float32Array(NP), FM = new Uint8Array(NP);
+      pieces.forEach(function (q, i) { BX0[i] = q[0]; BY0[i] = q[1]; BX1[i] = q[2]; BY1[i] = q[3]; FM[i] = q[4]; });
+
+      /* a route along the pattern's own lines, turning where they meet, for the prototyping flow to run along */
+      var starD = new Float32Array(NP).fill(9), starC = new Uint8Array(NP);
+      (function () {
+        var cnt = {};
+        segList.forEach(function (g) { [[0, 1], [2, 3]].forEach(function (e) { var k = Math.round(g[e[0]] * 300) + ',' + Math.round(g[e[1]] * 300); (cnt[k] = cnt[k] || [g[e[0]], g[e[1]], 0])[2]++; }); });
+        var stars = [], mid = 0, md = 1e9;
+        for (var k in cnt) if (cnt[k][2] >= 5) { stars.push(cnt[k]); var d = Math.hypot(cnt[k][0], cnt[k][1]); if (d < md) { md = d; mid = stars.length - 1; } }
+        pieces.forEach(function (q, i) {
+          var mx = (q[0] + q[2]) / 2, my = (q[1] + q[3]) / 2, bd = 9, bi = 0;
+          stars.forEach(function (st, j) { var d = Math.hypot(mx - st[0], my - st[1]); if (d < bd) { bd = d; bi = j; } });
+          starD[i] = bd; starC[i] = bi === mid ? 1 : 0;
+        });
+      }());
+      var routeS = new Float32Array(NP).fill(-1), routeLen = 1;
+      (function () {
+        var nodes = {}, key = function (x, y) { return Math.round(x * 300) + ',' + Math.round(y * 300); };
+        segList.forEach(function (g, id) {
+          [[0, 1], [2, 3]].forEach(function (e, end) { var k = key(g[e[0]], g[e[1]]); (nodes[k] = nodes[k] || []).push([id, end]); });
+        });
+        var best = 0, bd = 1e9;
+        segList.forEach(function (g, id) { var d = Math.hypot((g[0] + g[2]) / 2 + .3, (g[1] + g[3]) / 2 + .3); if (d < bd) { bd = d; best = id; } });
+        var route = [], sid = best, fwd = true, total = 0, used = {};
+        for (var hop = 0; hop < 140 && total < 14; hop++) {
+          var g = segList[sid]; route.push([sid, fwd, total]); total += g[4];
+          var ex = fwd ? g[2] : g[0], ey = fwd ? g[3] : g[1], list = (nodes[key(ex, ey)] || []).filter(function (c) {
+            var h = segList[c[0]], ox = c[1] ? h[0] : h[2], oy = c[1] ? h[1] : h[3];
+            return c[0] !== sid && Math.abs(ox) < 1.02 && Math.abs(oy) < 1.02;
+          });
+          if (!list.length) { fwd = !fwd; continue; }
+          var fresh = list.filter(function (c) { return !used[c[0]]; });
+          if (fresh.length) list = fresh;
+          var pick = list[Math.floor(hash(hop + 3.7) * list.length)];
+          used[sid] = 1; sid = pick[0]; fwd = pick[1] === 0;
+        }
+        routeLen = total;
+        var at = {};
+        route.forEach(function (r) { if (!(r[0] in at)) at[r[0]] = r; });
+        pieces.forEach(function (q, i) {
+          var r = at[q[5]]; if (!r) return;
+          var f = (q[6] + .5) / q[7]; routeS[i] = r[2] + (r[1] ? f : 1 - f) * segList[q[5]][4];
+        });
+      }());
+
+      /* the pointer's recent path, for the touch trail */
+      var trail = [], idle = 0;
+
+      /* each state: warp(x, y, p, t) -> [x, y] (small, and the same for both ends of a piece, so joins hold)
+         light(fam, mx, my, p, t) -> [bright 0..1, red 0..1, keep 0..1] */
+      var STATES = [
+        { /* UX research: a point of focus, found by the lines around it lighting up, a ring sweeping out from it, red at its centre */
+          light: function (f, mx, my, p, t) {
+            var r = Math.hypot(mx - p.x * .35, my - p.y * .35), ring = Math.exp(-Math.pow(r - (.34 + .06 * Math.sin(t * 1.2)), 2) / .0016) * .75;
+            return [Math.max(Math.exp(-r * r / .1) * .95, ring), 1 - ss(.07, .12, r), 1];
+          }
+        },
+        { /* UX writing: only the horizontal lines are written on, each at its own pace, a red caret at the head */
+          light: function (f, mx, my, p, t) {
+            if (f !== FAM.H) return [0, 0, .7];
+            var row = Math.round(my / .0505), head = ((t * .085 + hash(row)) % 1) * 3.2 - 1.3, behind = head - mx;
+            var life = 1 - ss(1.1, 1.8, head) , born = ss(-1.3, -.8, head);
+            return [behind > 0 ? .9 * Math.exp(-behind / 1.1) * life * born : 0, Math.abs(behind) < .07 ? life * born : 0, 1];
+          }
+        },
+        { /* Product design: built up layer by layer, tier after tier, each one set in place before the next */
+          light: function (f, mx, my, p, t) {
+            if (Math.abs(mx) > .8 || my > .84 || my < -.84) return [0, 0, 1];
+            var H = .28, k = Math.floor((.84 - my) / H), n = (t * 1.15) % 9, top = .84 - k * H - H;
+            if (k > 5) return [0, 0, 1];
+            var set = ss(k - .2, k + .9, n), done = ss(k + 1, k + 2.2, n), gone = 1 - ss(7, 8.4, n);
+            return [(.95 * set * (1 - done) + .4 * set * done) * gone, my < top + .07 ? set * (1 - done) * gone : 0, 1];
+          }
+        },
+        { /* Web design: the horizontal and vertical lines become the layout, a block lighting under the pointer */
+          light: function (f, mx, my, p) {
+            var on = f === FAM.H || f === FAM.V, r = Math.hypot(mx - p.x * .6, my - p.y * .6);
+            return [on ? .72 : 0, on && r < .3 ? 1 : 0, on ? 1 : .65];
+          }
+        },
+        { /* Brand identity: the same mark at every star in the pattern, all of them pulsing together, the middle one in red */
+          light: function (f, mx, my, p, t, now, i) {
+            var d = starD[i], ph = (t * .22) % 1, r = .015 + .2 * ph, e = Math.exp(-Math.pow(d - r, 2) / .0012) * (1 - ph) * .95;
+            return [Math.max(e, d < .045 ? .9 * (1 - ph * .5) : 0), starC[i] && d < .2 && d > .0 ? (Math.exp(-Math.pow(d - r, 2) / .0012) * (1 - ph) > .4 || d < .045 ? 1 : 0) : 0, 1];
+          }
+        },
+        { /* Visual design: the whole range of tone laid over the pattern, one band of it in red */
+          light: function (f, mx, my, p, t) {
+            var s = (((mx * .42 + my * .28) + .5 + t * .09 + p.x * .2) % 1 + 1) % 1;
+            return [s * .95, s > .84 && s < .9 ? 1 : 0, .85];
+          }
+        },
+        { /* Marketing design: a message goes out, ring after ring along the lines from one point */
+          light: function (f, mx, my, p, t) {
+            var r = Math.hypot(mx - p.x * .3, my - p.y * .3), P = 1.4, r0 = (t * .17) % P, r1 = (r0 + P / 2) % P,
+                d0 = r - r0, d1 = r - r1, e0 = Math.exp(-d0 * d0 / .012) * (1 - ss(.2, 1.3, r0)), e1 = Math.exp(-d1 * d1 / .012) * (1 - ss(.2, 1.3, r1));
+            return [Math.max(e0, e1) * .95, Math.max(e0 > .5 ? 1 : 0, e1 > .5 ? 1 : 0), 1];
+          }
+        },
+        { /* Pitch deck design: the lit lines rise in steps, column by column, the last in red */
+          light: function (f, mx, my, p, t) {
+            var c = (mx + .9) / .36, k = Math.floor(c), b = (t * .48) % 7.5;
+            if (k < 0 || k > 4 || c - k > .93) return [0, 0, .85];
+            var grow = ss(k * .9, k * .9 + 1.6, b), gone = 1 - ss(6, 7.2, b), top = .5 - k * .24 - p.y * .1, low = .85 - (.85 - top) * grow;
+            return [.85 * ss(low - .05, low + .05, my) * grow * gone, k === 4 && my > low ? grow * gone : 0, 1];
+          }
+        },
+        { /* Mobile apps: a touch, leaving a trail of lit lines as it moves, a red point at its head */
+          light: function (f, mx, my, p, t, now) {
+            var e = 0, red = 0;
+            for (var i = 0; i < trail.length; i++) {
+              var q = trail[i], d2 = (mx - q[0]) * (mx - q[0]) + (my - q[1]) * (my - q[1]), age = (now - q[2]) / 2;
+              if (age > 1) continue;
+              e = Math.max(e, Math.exp(-d2 / .05) * (1 - age * .7));
+              if (age < .12) red = Math.max(red, 1 - ss(.05, .1, Math.sqrt(d2)));
+            }
+            return [e * .95, red > .5 ? 1 : 0, 1];
+          }
+        },
+        { /* Prototyping: a click-through, a bright point running the pattern's lines and turning where they meet, a red trail behind it */
+          light: function (f, mx, my, p, t, now, i) {
+            var s = routeS[i];
+            if (s < 0) return [0, 0, 1];
+            var head = (t * .23) % routeLen, d = head - s; if (d < 0) d += routeLen;
+            return d < 1.6 ? [.95 * (1 - d / 1.6), d < .35 ? 1 : 0, 1] : [0, 0, 1];
+          }
+        },
+        { /* Interaction design: a response, stepping out through the lines in hard hexagonal rings, gone well before the edge */
+          light: function (f, mx, my, p, t) {
+            var x = mx - p.x * .4, y = my - p.y * .4, hd = Math.max(Math.abs(x) * .866 + Math.abs(y) * .5, Math.abs(y)), wave = .5 + .5 * Math.cos(6.2832 * (hd / .36 - t * .5));
+            var fade = 1 - ss(.3, .72, hd);
+            return [.95 * ss(.45, .75, wave) * fade, hd < .09 ? 1 : 0, 1];
+          }
+        }
+      ];
+
+      var NS = STATES.length, w = STATES.map(function () { return 0; }); w[0] = 1;
+      var W0X = STATES.map(function () { return new Float32Array(NP); }), W0Y = STATES.map(function () { return new Float32Array(NP); }), W1X = STATES.map(function () { return new Float32Array(NP); }), W1Y = STATES.map(function () { return new Float32Array(NP); });
+      var X0 = new Float32Array(NP), Y0 = new Float32Array(NP), X1 = new Float32Array(NP), Y1 = new Float32Array(NP);
+      var ptr = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, A0 = .17, visible = true, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function active() { for (var i = 0; i < shots.length; i++) if (shots[i].classList.contains('is-on')) return i; return 0; }
+
+      function draw() {
+        var size = cv.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!size) return;
+        if (cv.width !== Math.round(size * dpr)) cv.width = cv.height = Math.round(size * dpr);
+        var ctx = cv.getContext('2d'), now = performance.now() / 1000, t = still ? 0 : now * 1.1, half = size / 2, live = [], s, i;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, size, size);
+        for (s = 0; s < NS; s++) if (w[s] > .003) live.push(s);
+        for (i = 0; i < NP; i++) { X0[i] = BX0[i]; Y0[i] = BY0[i]; X1[i] = BX1[i]; Y1[i] = BY1[i]; }
+        live.forEach(function (s) {
+          var st = STATES[s], o;
+          if (!st.warp) return;
+          for (i = 0; i < NP; i++) {
+            o = st.warp(BX0[i], BY0[i], cur, t); X0[i] += w[s] * (o[0] - BX0[i]); Y0[i] += w[s] * (o[1] - BY0[i]);
+            o = st.warp(BX1[i], BY1[i], cur, t); X1[i] += w[s] * (o[0] - BX1[i]); Y1[i] += w[s] * (o[1] - BY1[i]);
+          }
+        });
+        var levels = 8, buckets = [];
+        for (i = 0; i < levels * 2; i++) buckets.push(new Path2D());
+        for (i = 0; i < NP; i++) {
+          if (X0[i] < -1.15 && X1[i] < -1.15 || X0[i] > 1.15 && X1[i] > 1.15 || Y0[i] < -1.15 && Y1[i] < -1.15 || Y0[i] > 1.15 && Y1[i] > 1.15) continue;
+          var bright = 0, red = 0, keep = 1, mx = (BX0[i] + BX1[i]) / 2, my = (BY0[i] + BY1[i]) / 2;
+          for (var li = 0; li < live.length; li++) {
+            s = live[li];
+            var L = STATES[s].light(FM[i], mx, my, cur, t, now, i);
+            bright += w[s] * L[0]; red += w[s] * L[1]; keep += w[s] * (L[2] - 1);
+          }
+          var alpha = clamp(A0 * clamp(keep) + .85 * clamp(bright)), q = Math.round(alpha * (levels - 1));
+          if (q > 0) {
+            var path = buckets[(red > .5 ? levels : 0) + q];
+            path.moveTo((X0[i] + 1) * half, (Y0[i] + 1) * half); path.lineTo((X1[i] + 1) * half, (Y1[i] + 1) * half);
+          }
+        }
+        ctx.lineCap = 'round';
+        for (i = 0; i < levels * 2; i++) {
+          var qq = i % levels; if (!qq) continue;
+          ctx.lineWidth = .8 + qq * .12;
+          ctx.strokeStyle = i >= levels ? 'rgba(225,26,0,' + (.35 + .65 * qq / (levels - 1)) + ')' : 'rgba(245,244,240,' + qq / (levels - 1) + ')';
+          ctx.stroke(buckets[i]);
+        }
+      }
+
+      function frame() {
+        var n = active(), now = performance.now() / 1000;
+        for (var s = 0; s < NS; s++) {
+          var target = s === n ? 1 : 0;
+          w[s] = still ? target : (Math.abs(w[s] - target) < .004 ? target : w[s] + (target - w[s]) * .2);
+        }
+        var here = now - idle < 1.2, tx = here ? ptr.x : .62 * Math.sin(now * .42), ty = here ? ptr.y : .5 * Math.sin(now * .29 + 1.1);
+        cur.x += (tx - cur.x) * (here ? .3 : .06); cur.y += (ty - cur.y) * (here ? .3 : .06);
+        /* the touch: the pointer when it is here, otherwise a thumb sweeping its arc */
+        var hx, hy;
+        if (now - idle < 1.2) { hx = ptr.x; hy = ptr.y; }
+        else { var th = Math.PI + ((now * .18) % 1) * Math.PI / 2; hx = 1 + .9 * Math.cos(th); hy = 1 + .9 * Math.sin(th); }
+        trail.push([hx, hy, now]); if (trail.length > 60) trail.shift();
+        if (visible) draw();
+      }
+      media.addEventListener('pointermove', function (e) {
+        var box = cv.getBoundingClientRect();
+        ptr.x = Math.max(-1, Math.min(1, ((e.clientX - box.left) / box.width - .5) * 2)); ptr.y = Math.max(-1, Math.min(1, ((e.clientY - box.top) / box.height - .5) * 2));
+        idle = performance.now() / 1000;
+      });
+      media.addEventListener('pointerleave', function () { idle = 0; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(media);
+      frame();
+      setInterval(frame, 40);
+      window.addEventListener('resize', frame);
+    }());
+  </script>
+  <script>
+    /* Scroll reveals: parts of each section ease in once, the first time they are seen. */
+    (function () {
+      if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      var groups = ['.offer h2', '.offer__media', '.offer__copy', '.offer__list', '#numbers h2', '#team h2', '.faq h2', '.faq__intro',
+        '.faq details', '.closing h2', '.closing__text', '.footer'];
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('rv-in'); watch.unobserve(e.target);
+        });
+      }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+      groups.forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
+          el.classList.add('rv');
+          if (sel === '.faq details') el.style.setProperty('--rv-d', (i * .06) + 's');
+          watch.observe(el);
+        });
+      });
+    })();
+  </script>
+<script>
+(function(){
+  var c=document.querySelector('.blocks'),x=c.getContext('2d'),W,H,dpr,cell,gap=3,pitch,cols=0,ROWS=3,h=[],pieces=[];
+  /* flat-bottomed tetris pieces, as the height of each column they cover */
+  var SHAPES=[[1,1,1,1],[2,2],[2,1,1],[1,1,2],[1,2,1],[1,1,1]];
+  function size(){
+    dpr=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;
+    cell=W<640?9:12;pitch=cell+gap;var n=Math.ceil((W+gap)/pitch);if(n%2)n++;
+    if(n!==cols){cols=n;h=[];for(var i=0;i<cols;i++)h.push(1);pieces=[];for(var k=0;k<60;k++)spawn(true)}
+  }
+  function fits(sh,x0){var base=h[x0];for(var i=0;i<sh.length;i++){if(x0+i>=cols||h[x0+i]!==base)return false}return base+Math.max.apply(null,sh)<=ROWS}
+  function put(sh,x0,quiet,now){
+    var base=h[x0],cells=[];sh.forEach(function(ch,i){for(var r=0;r<ch;r++)cells.push([x0+i,base+r]);h[x0+i]=base+ch});
+    return {cells:cells,x0:x0,sh:sh,t:quiet?-1e9:now};
+  }
+  function spawn(quiet){
+    var sh=SHAPES[Math.floor(Math.random()*SHAPES.length)],half=cols/2,w=sh.length;
+    var x0=Math.floor(Math.random()*(half-w+1));                 /* left half; the right half mirrors it */
+    var mx=cols-w-x0,msh=sh.slice().reverse();
+    if(!fits(sh,x0)||!fits(msh,mx))return;
+    var now=performance.now(),p=put(sh,x0,quiet,now),m=put(msh,mx,quiet,now);p.twin=m;m.twin=p;pieces.push(p,m);
+  }
+  function lift(){                                                /* a piece with nothing on it goes, and its mirror too */
+    var open=pieces.filter(function(p){return p.cells.every(function(q){return h[q[0]]===q[1]+1})});
+    if(!open.length)return;var p=open[Math.floor(Math.random()*open.length)];
+    [p,p.twin].forEach(function(o){o.cells.forEach(function(q){h[q[0]]=Math.min(h[q[0]],q[1])});pieces.splice(pieces.indexOf(o),1)});
+  }
+  function draw(now){
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.fillStyle='#E11A00';
+    for(var i=0;i<cols;i++)x.fillRect(i*pitch,H-pitch+gap,cell,cell);          /* the solid bottom row */
+    pieces.forEach(function(p){
+      var a=(now-p.t)/360,d=a<1?Math.round(pitch*2*(1-a)):0;
+      p.cells.forEach(function(q){x.fillRect(q[0]*pitch,H-(q[1]+1)*pitch+gap-d,cell,cell)});
+    });
+  }
+  function tick(){ if(Math.random()<.5)lift(); else spawn(false) }
+  size();window.addEventListener('resize',size);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)draw(0);else{setInterval(tick,900);setInterval(function(){draw(performance.now())},60)}
+})();
+</script>
+</body>
+</html>
