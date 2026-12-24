@@ -831,3 +831,18 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 @keyframes soon-spin { to { rotate: 1turn; } }
 @media (prefers-reduced-motion: reduce) { .pill--soon i { animation: none; } }
 .pill__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* read out, not shown */
+
+/* Phones have no menu, so the Case studies notice sits in the header, just before Say hello.
+   (Wider screens show the one in the menu instead.) */
+.brand__soon.pill { display: none; }
+@media (max-width: 720px) {
+  .brand__soon.pill { display: inline-flex; order: 3; margin-left: auto; white-space: nowrap; }
+  .brand__hello { order: 4; }
+  .brand .brand__hello { margin-left: 6px; }
+}
+@media (max-width: 560px) {
+  /* name, notice and button share one line, so all three scale with the screen */
+  .brand__word--left, .brand__word--right { font-size: min(19px, 3.8vw); }
+  .brand .pill { padding-inline: min(12px, 2.4vw); font-size: min(12px, 2.9vw); }
+  .brand .brand__soon { gap: 5px; }
+}
