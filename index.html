@@ -1544,9 +1544,13 @@
   /* flat-bottomed tetris pieces, as the height of each column they cover */
   var SHAPES=[[1,1,1,1],[2,2],[2,1,1],[1,1,2],[1,2,1],[1,1,1]];
   function size(){
-    dpr=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;
+    var d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,hh=c.clientHeight;
+    /* a phone fires resize as its address bar slides away mid-scroll; setting the canvas size would wipe it, so only do it when the size really changed */
+    if(w===W&&hh===H&&d===dpr)return;
+    dpr=d;W=w;H=hh;c.width=W*dpr;c.height=H*dpr;
     cell=W<640?9:12;pitch=cell+gap;var n=Math.ceil((W+gap)/pitch);if(n%2)n++;
     if(n!==cols){cols=n;h=[];for(var i=0;i<cols;i++)h.push(1);pieces=[];for(var k=0;k<60;k++)spawn(true)}
+    draw(performance.now());                                       /* repaint at once, so there is never a blank frame */
   }
   function fits(sh,x0){var base=h[x0];for(var i=0;i<sh.length;i++){if(x0+i>=cols||h[x0+i]!==base)return false}return base+Math.max.apply(null,sh)<=ROWS}
   function put(sh,x0,quiet,now){
@@ -1561,7 +1565,9 @@
     var now=performance.now(),p=put(sh,x0,quiet,now),m=put(msh,mx,quiet,now);p.twin=m;m.twin=p;pieces.push(p,m);
   }
   function lift(){                                                /* a piece with nothing on it goes, and its mirror too */
-    var open=pieces.filter(function(p){return p.cells.every(function(q){return h[q[0]]===q[1]+1})});
+    /* on phones a tall piece counts its own upper blocks as part of itself, so it can lift too; without this the narrow strip fills up and freezes */
+    var phone=W<=720,open=pieces.filter(function(p){return p.cells.every(function(q){
+      return h[q[0]]===q[1]+1||(phone&&p.cells.some(function(u){return u[0]===q[0]&&u[1]===q[1]+1}))})});
     if(!open.length)return;var p=open[Math.floor(Math.random()*open.length)];
     [p,p.twin].forEach(function(o){o.cells.forEach(function(q){h[q[0]]=Math.min(h[q[0]],q[1])});pieces.splice(pieces.indexOf(o),1)});
   }
