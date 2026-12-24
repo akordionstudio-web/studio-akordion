@@ -798,6 +798,27 @@
         setTimeout(function () { try { window.location.href = go.getAttribute('href'); } catch (x) { document.documentElement.classList.remove('is-leaving'); } }, 320);
       });
       window.addEventListener('pageshow', function () { document.documentElement.classList.remove('is-leaving'); });
+
+      /* Phones: each row of the wall waits for its pictures to be ready, then settles in card by card,
+         instead of pictures popping in as they arrive. */
+      var shots = section.querySelectorAll('.shot');
+      if ('IntersectionObserver' in window && window.matchMedia('(max-width: 720px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        section.classList.add('is-easing');
+        var rows = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            rows.unobserve(entry.target);
+            var first = Array.prototype.indexOf.call(shots, entry.target) - 2;
+            var row = Array.prototype.slice.call(shots, first, first + 5);
+            var ready = Promise.all(row.map(function (shot) { var img = shot.querySelector('img'); return img.decode ? img.decode().catch(function () {}) : null; }));
+            var late = new Promise(function (done) { setTimeout(done, 2500); }); /* a slow line must not leave a hole */
+            Promise.race([ready, late]).then(function () {
+              row.forEach(function (shot, i) { shot.style.setProperty('--d', (Math.abs(i - 2) * .09) + 's'); shot.classList.add('is-in'); });
+            });
+          });
+        }, { threshold: .2 });
+        [2, 7, 12].forEach(function (i) { rows.observe(shots[i]); }); /* the middle card of each row stands for the row */
+      }
     })();
   </script>
   <script>
