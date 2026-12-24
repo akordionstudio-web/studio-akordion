@@ -216,7 +216,7 @@ button.card:hover .tile__media { border-color: var(--accent); }
    top) are shown, trimmed at the foot so every pair of eyes sits at the same height. Both are per photo. */
 .cutout:nth-child(1) { --grow: 1.03; --keep: 815; }
 .cutout:nth-child(2) { --grow: 1.02; --keep: 797; }
-.cutout:nth-child(3) { --grow: 1.07; --keep: 757; }
+.cutout:nth-child(3) { --grow: 1.01; --keep: 790; }
 .cutout:nth-child(4) { --grow: 1.17; --keep: 683; }
 .cutout img { aspect-ratio: 640 / var(--keep); object-fit: cover; object-position: 50% 0; }
 .cutout:hover, .cutout:focus { z-index: 6; }
@@ -264,7 +264,7 @@ main { overflow-x: clip; } /* the torn band runs a little past the screen */
   /* in two columns, hang both from the top so a longer name underneath cannot lift one face above the other */
   .team__table .cutout { align-self: start; }
   .cutout:nth-child(2) img { margin-top: 4.4%; }
-  .cutout:nth-child(3) img { margin-top: 4.7%; }
+  .cutout:nth-child(3) img { margin-top: 6.6%; }
   .cutout:nth-child(4) img { margin-top: 6.3%; }
   .cutout img { width: calc(100% * var(--grow, 1)); max-width: none; margin-inline: calc(50% * (1 - var(--grow, 1))); }
   .cutout__tag { position: relative; left: 0; top: 0; translate: 0 0; width: auto; margin-top: -28px; visibility: visible; }
