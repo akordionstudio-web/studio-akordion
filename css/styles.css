@@ -823,3 +823,11 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .offer__slide.is-on .offer__title { animation: latch .24s steps(1); }
 }
 @keyframes latch { 0% { translate: 7px 0; } 34% { translate: -3px 0; } 67% { translate: 1px 0; } }
+
+/* Projects is not built yet: a greyed pill with a slow stop-motion spinner, and nothing to press */
+.pill.pill--soon, .pill.pill--soon:hover { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: transparent; border-color: rgba(245, 244, 240, .24); color: rgba(245, 244, 240, .42); cursor: default; }
+.under .footer .pill.pill--soon { background: transparent; border-color: rgba(25, 24, 26, .24); color: rgba(25, 24, 26, .45); }
+.pill--soon i { flex: none; width: .85em; height: .85em; border: 1.5px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: soon-spin 1.2s steps(8) infinite; }
+.pill__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes soon-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .pill--soon i { animation: none; } }
