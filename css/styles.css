@@ -846,3 +846,8 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .brand .pill { padding-inline: min(12px, 2.4vw); font-size: min(12px, 2.9vw); }
   .brand .brand__soon { gap: 5px; }
 }
+@media (max-width: 720px) {
+  /* no outline: beside the solid button it reads as a quiet note, and the two no longer crowd each other */
+  .brand .brand__soon.pill, .brand .brand__soon.pill:hover { border: 0; padding-inline: 0; gap: 5px; }
+  .brand .brand__hello { margin-left: min(16px, 4vw); }
+}
