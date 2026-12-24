@@ -788,3 +788,10 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .is-live .wrapped__list p { max-width: 30ch; }
   .is-live .wrapped__next { align-self: flex-end; max-width: 13ch; margin-top: 40px; text-align: right; }
 }
+
+/* Phones: the team as headshots (their own cut files, chosen in the page), all faces one size. */
+@media (max-width: 720px) {
+  .cutout picture { display: block; }
+  .team__table .cutout:nth-child(n) img { width: 112%; max-width: none; margin: 0 -6%; aspect-ratio: 560 / 500; object-fit: contain; }
+  .team__table .cutout .cutout__tag { margin-top: -6px; }
+}
