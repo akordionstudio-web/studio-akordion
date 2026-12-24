@@ -407,6 +407,12 @@
           rustle(0, .3, .045, 'highpass', 2200, 3200);
           tone(0, .07, .05, 'triangle', rand(280, 340), 200);
         },
+        /* a card dropping into its slot: a dry click on a short, low knock */
+        snap: function () {
+          if (!wake()) return;
+          rustle(0, .42, .028, 'highpass', 2400, 3400);
+          tone(0, .3, .07, 'sine', 210, 95);
+        },
         /* two soft reed notes and a breath of bellows. Browsers only allow this after a first click. */
         squeeze: function () {
           if (!wake() || ctx.state !== 'running') return;
@@ -1021,6 +1027,33 @@
         ['pointerenter', 'focus', 'click'].forEach(function (type) { name.addEventListener(type, function () { show(i); }); });
       });
       section.classList.add('is-live');
+
+      /* Phones: the services sit side by side on a rail you swipe. Each one clicks into its place,
+         and the drawing above changes with it. Built from the list and the descriptions above. */
+      var rail = document.createElement('ul'), current = 0, wait = 0;
+      rail.className = 'offer__rail';
+      var slides = Array.prototype.map.call(names, function (name, i) {
+        var slide = document.createElement('li'), title = document.createElement('button'), text = document.createElement('p');
+        slide.className = i ? 'offer__slide' : 'offer__slide is-on';
+        title.type = 'button'; title.className = 'offer__title'; title.textContent = name.textContent;
+        text.innerHTML = texts[i].innerHTML;
+        title.addEventListener('click', function () { rail.scrollTo({ left: place(i), behavior: 'smooth' }); });
+        slide.appendChild(title); slide.appendChild(text); rail.appendChild(slide);
+        return slide;
+      });
+      section.appendChild(rail);
+      function place(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
+      function settle() {
+        var at = rail.scrollLeft, n = 0;
+        slides.forEach(function (slide, i) { if (Math.abs(place(i) - at) < Math.abs(place(n) - at)) n = i; });
+        if (n === current || Math.abs(place(n) - at) > 4) return; /* still on its way */
+        current = n;
+        slides.forEach(function (slide, i) { slide.classList.toggle('is-on', i === n); });
+        show(n);
+        if (window.studioSound) window.studioSound.snap();
+        if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(9);
+      }
+      rail.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(settle, 70); }, { passive: true });
     }());
   </script>
   <script>

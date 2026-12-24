@@ -813,3 +813,23 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 
 /* quick taps in a row choose things; they should never zoom the page */
 .offer, button, a, summary { touch-action: manipulation; }
+
+/* Phones: the drawing, and under it a rail of services to swipe. One stops at a time, its title in red. */
+.offer__rail { display: none; }
+@media (max-width: 720px) {
+  .offer { grid-template-areas: "head" "media" "rail"; }
+  .offer__copy, .offer__list { display: none; }
+  .offer__media { width: 100%; aspect-ratio: auto; height: min(68vw, 40svh); }
+  .offer__rail { grid-area: rail; position: relative; display: flex; gap: 32px; min-width: 0; margin: 20px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-user-select: none; user-select: none; }
+  .offer__rail::-webkit-scrollbar { display: none; }
+  .offer__rail::after { content: ""; flex: 0 0 calc(22% - 32px); } /* so the last one can reach its place */
+  .offer__slide { flex: 0 0 78%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .offer__title { display: block; width: 100%; padding: 10px 12px; margin: 0; border: 0; background: none; color: var(--bone); font: inherit; font-size: 18px; font-weight: 700; line-height: 1.2; text-align: left; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .offer__slide p { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--sand); opacity: .45; }
+  .offer__slide.is-on .offer__title { background: var(--accent); color: var(--white); }
+  .offer__slide.is-on p { opacity: 1; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .offer__slide.is-on .offer__title { animation: latch .24s steps(1); }
+}
+@keyframes latch { 0% { translate: 7px 0; } 34% { translate: -3px 0; } 67% { translate: 1px 0; } }
