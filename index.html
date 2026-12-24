@@ -1110,8 +1110,9 @@
         tint(shade, colour('#000'));
         tint(face, function (f) {
           /* a solid patch of the emblem's paper, printed over with ink on light backgrounds */
+          /* bone goes down first: a phone that has not unpacked the texture yet draws nothing, which would leave the black stencil showing */
+          colour('#f5f4f0')(f);
           if (paper && paper.naturalWidth) f.drawImage(paper, 250, 70, 370, 260, 0, 0, W, H);
-          else colour('#f5f4f0')(f);
           if (look.ink) { f.globalAlpha = look.cover; colour(look.ink)(f); f.globalAlpha = 1; }
         });
       }
@@ -1189,9 +1190,14 @@
       }
       var ready = document.fonts ? document.fonts.load('700 100px Allo').catch(function () {}) : Promise.resolve();
       ready.then(function () {
-        paper.onload = paper.onerror = start;
+        paper.onload = function () { (paper.decode ? paper.decode() : Promise.resolve()).then(start, start); };
+        paper.onerror = start;
         paper.src = 'assets/emblem-paper.png';
       });
+      /* the first draw happens far off screen, so draw it again as it arrives, texture and all */
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting && now) draw(now);
+      }).observe(section);
     }());
   </script>
   <script>
