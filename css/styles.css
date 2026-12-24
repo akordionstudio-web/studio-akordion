@@ -765,12 +765,12 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .brand__word { font-size: 15px; }
 }
 
-/* Phones: the swipe file is a tidy wall under its title. Three rows of five equal sleeves, the middle row
+/* Phones: the swipe file is a tidy wall with no heading. Three rows of five equal sleeves, the middle row
    set half a sleeve across, all running off both edges, with the button underneath. */
 @media (max-width: 720px) {
   .swipe { --tile: min(46vw, 260px); --tile-gap: 10px; }
   .swipe__back { grid-area: 1 / 1; }
-  .swipe__title, .swipe__title.is-away { position: static; translate: none; opacity: 1; visibility: visible; margin-bottom: var(--head-gap); }
+  .swipe__title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* no heading on a phone; still read out by screen readers */
   .swipe__canvas { grid-area: 2 / 1; height: auto; display: grid; grid-template-columns: repeat(5, var(--tile)); justify-content: center; gap: var(--tile-gap); }
   .swipe__canvas .shot { position: static; width: auto; translate: none; }
   .swipe__canvas .shot:nth-child(n+6):nth-child(-n+10) { translate: calc((var(--tile) + var(--tile-gap)) / 2) 0; }
