@@ -799,3 +799,14 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 /* the same air under the last names as between the heading and the first heads
    (--head-gap, plus the clear strip atop a headshot, plus the 22px the torn edge below rises by) */
 @media (max-width: 720px) { .section.team { padding-bottom: calc(var(--head-gap) + 5vw + 22px); } }
+
+/* Phones: the closing sheet is only as tall as what is on it, so the question shows after a short scroll.
+   The links drop to the foot of the sheet and the mountains rise behind them. */
+@media (max-width: 720px) {
+  .under { min-height: 0; }
+  .closing { flex: none; padding-block: 48px 0; }
+  .hello { margin: 36px 0 0; }
+  .under .footer { margin-top: 72px; }
+  .under .footer__row { padding-bottom: 72px; } /* clear of the sound button */
+  .closing__land { position: absolute; z-index: -1; left: 0; right: auto; bottom: 0; }
+}
