@@ -830,3 +830,4 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 .pill--soon i { flex: none; width: .85em; height: .85em; border: 1.5px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: soon-spin 1.2s steps(8) infinite; }
 @keyframes soon-spin { to { rotate: 1turn; } }
 @media (prefers-reduced-motion: reduce) { .pill--soon i { animation: none; } }
+.pill__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* read out, not shown */
