@@ -796,3 +796,6 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .team__table .cutout .cutout__tag { margin-top: -6px; }
 }
 @media (max-width: 720px) { .team__table .cutout:nth-child(n) { --tilt: 0deg; } } /* on a phone the four stand straight, names level */
+/* the same air under the last names as between the heading and the first heads
+   (--head-gap, plus the clear strip atop a headshot, plus the 22px the torn edge below rises by) */
+@media (max-width: 720px) { .section.team { padding-bottom: calc(var(--head-gap) + 5vw + 22px); } }
