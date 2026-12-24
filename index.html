@@ -1540,7 +1540,7 @@
   </script>
 <script>
 (function(){
-  var c=document.querySelector('.blocks'),x=c.getContext('2d'),W,H,dpr,cell,gap=3,pitch,cols=0,ROWS=3,h=[],pieces=[];
+  var c=document.querySelector('.blocks'),x=c.getContext('2d'),W,H,dpr,cell,gap=3,pitch,cols=0,ROWS=3,h=[],pieces=[],full=0;
   /* flat-bottomed tetris pieces, as the height of each column they cover */
   var SHAPES=[[1,1,1,1],[2,2],[2,1,1],[1,1,2],[1,2,1],[1,1,1]];
   function size(){
@@ -1549,7 +1549,7 @@
     if(w===W&&hh===H&&d===dpr)return;
     dpr=d;W=w;H=hh;c.width=W*dpr;c.height=H*dpr;
     cell=W<640?9:12;pitch=cell+gap;var n=Math.ceil((W+gap)/pitch);if(n%2)n++;
-    if(n!==cols){cols=n;h=[];for(var i=0;i<cols;i++)h.push(1);pieces=[];for(var k=0;k<60;k++)spawn(true)}
+    if(n!==cols){cols=n;h=[];for(var i=0;i<cols;i++)h.push(1);pieces=[];for(var k=0;k<60;k++)spawn(true);full=filled()}
     draw(performance.now());                                       /* repaint at once, so there is never a blank frame */
   }
   function fits(sh,x0){var base=h[x0];for(var i=0;i<sh.length;i++){if(x0+i>=cols||h[x0+i]!==base)return false}return base+Math.max.apply(null,sh)<=ROWS}
@@ -1561,8 +1561,8 @@
     var sh=SHAPES[Math.floor(Math.random()*SHAPES.length)],half=cols/2,w=sh.length;
     var x0=Math.floor(Math.random()*(half-w+1));                 /* left half; the right half mirrors it */
     var mx=cols-w-x0,msh=sh.slice().reverse();
-    if(!fits(sh,x0)||!fits(msh,mx))return;
-    var now=performance.now(),p=put(sh,x0,quiet,now),m=put(msh,mx,quiet,now);p.twin=m;m.twin=p;pieces.push(p,m);
+    if(!fits(sh,x0)||!fits(msh,mx))return false;
+    var now=performance.now(),p=put(sh,x0,quiet,now),m=put(msh,mx,quiet,now);p.twin=m;m.twin=p;pieces.push(p,m);return true;
   }
   function lift(){                                                /* a piece with nothing on it goes, and its mirror too */
     /* a tall piece counts its own upper blocks as part of itself, so it can lift too; without this the strip slowly fills up and freezes */
@@ -1579,7 +1579,13 @@
       p.cells.forEach(function(q){x.fillRect(q[0]*pitch,H-(q[1]+1)*pitch+gap-d,cell,cell)});
     });
   }
-  function tick(){ if(Math.random()<.5)lift(); else spawn(false) }
+  function filled(){return h.reduce(function(a,b){return a+b},0)}
+  /* stays close to as full as it started: a piece only leaves when there is plenty on the strip, and a new one looks around for somewhere it fits */
+  function tick(){
+    if(filled()>full*.9&&Math.random()<.5){lift();return}
+    for(var k=0;k<40;k++)if(spawn(false))return;
+    lift();
+  }
   size();window.addEventListener('resize',size);
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)draw(0);else{setInterval(tick,900);setInterval(function(){draw(performance.now())},60)}
