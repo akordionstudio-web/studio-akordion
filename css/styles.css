@@ -795,3 +795,4 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .team__table .cutout:nth-child(n) img { width: 112%; max-width: none; margin: 0 -6%; aspect-ratio: 560 / 500; object-fit: contain; }
   .team__table .cutout .cutout__tag { margin-top: -6px; }
 }
+@media (max-width: 720px) { .team__table .cutout:nth-child(n) { --tilt: 0deg; } } /* on a phone the four stand straight, names level */
