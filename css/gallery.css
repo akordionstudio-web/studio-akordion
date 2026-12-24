@@ -99,3 +99,21 @@ html.is-leaving .gal__field { scale: .97; transition: opacity .3s ease, scale .3
   .gv__strip { padding-block: 8px 10px; }
   .gv__thumb { height: 44px; }
 }
+
+/* Phones: filters on the left and the close button on the right, one row, the same height */
+@media (max-width: 700px) {
+  .gbar { grid-template-columns: auto auto; justify-content: space-between; justify-items: stretch; align-items: center; gap: 8px; padding-inline: var(--gutter); }
+  .gbar__filters { grid-area: 1 / 1; height: 38px; padding: 3px; }
+  .gbar__filters button { padding: 0 8px; font-size: 11px; }
+  .gbar__side--right { grid-area: 1 / 2; order: 0; }
+  .gbar .gbar__close { display: flex; align-items: center; height: 38px; padding: 0 11px; font-size: 11px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .gbar__close span { display: none; } /* too narrow for the full label */
+  .gbar__filters button { padding: 0 7px; }
+}
+/* touch screens step through by swiping the picture, so the arrows go */
+@media (max-width: 700px), (pointer: coarse) {
+  .gv__step { display: none; }
+  .gv__main { padding-inline: 12px; touch-action: pan-y pinch-zoom; }
+}

@@ -725,12 +725,11 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .team__table { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* ---- Phones: name on the left, Say hello and the menu on the right; the hero in three clear groups ----
+/* ---- Phones: name on the left, Say hello on the right; the hero in three clear groups ----
    Everything here is inside the 720px limit, so wider screens are untouched. */
-.menu-btn, .menu { display: none; }
 @media (max-width: 720px) {
   :root { --nav-height: 68px; }
-  .nav { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; gap: 8px; }
+  .nav { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .nav__group { display: none; }
   .brand { grid-column: 1; grid-row: 1; justify-content: flex-start; }
   .brand__word { font-size: clamp(16px, 5vw, 24px); }
@@ -739,17 +738,6 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .brand__hello { order: 3; margin-left: auto; }
   /* on a phone the pill sits beside the name, so the words stay put when it is pressed */
   .brand:has(.brand__hello:hover, .brand__hello:focus-visible) .brand__word { translate: none; rotate: none; color: var(--accent); animation: none; }
-  .menu-btn { grid-column: 2; grid-row: 1; position: relative; display: grid; place-content: center; gap: 6px; width: 38px; height: 34px; padding: 0; border: 1px solid var(--bone); border-radius: 900px; background: none; color: var(--bone); cursor: pointer; }
-  .menu-btn::after { content: ""; position: absolute; inset: -6px -4px; } /* room for a finger */
-  .menu-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: translate .2s steps(3), rotate .2s steps(3); }
-  .nav.is-open .menu-btn { background: var(--accent); border-color: var(--accent); color: var(--white); }
-  .nav.is-open .menu-btn span:first-child { translate: 0 4px; rotate: 45deg; }
-  .nav.is-open .menu-btn span:last-child { translate: 0 -4px; rotate: -45deg; }
-  .menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; padding: 4px var(--gutter) 16px; background: var(--ink); border-bottom: 1px solid rgba(245, 244, 240, .18); }
-  .menu::after { content: ""; position: absolute; inset: 0; background: var(--film); opacity: var(--film-strength); pointer-events: none; } /* the same grain as the header */
-  .nav.is-open .menu { display: block; }
-  .menu a { display: block; padding: 14px 0; border-top: 1px solid rgba(245, 244, 240, .14); color: var(--bone); font-size: 22px; font-weight: 700; line-height: 1.2; text-transform: uppercase; text-decoration: none; }
-  .menu a:active, .menu a:focus-visible { color: var(--accent); }
 
   .hero { min-height: 0; }
   .hero__stage { justify-content: flex-start; gap: 0; padding: 32px var(--gutter) 0; }

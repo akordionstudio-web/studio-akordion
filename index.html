@@ -45,26 +45,7 @@
       <a class="pill" href="#team">Team</a>
       <a class="pill" href="#faq">FAQ</a>
     </div>
-    <!-- phones only: the four links fold away behind this button -->
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
-    <nav class="menu" id="menu" aria-label="Sections">
-      <a href="#work">Swipe file</a>
-      <a href="#services">Services</a>
-      <a href="#team">Team</a>
-      <a href="#faq">FAQ</a>
-    </nav>
   </header>
-  <script>
-    (function () {
-      var nav = document.querySelector('.nav'), button = nav.querySelector('.menu-btn');
-      function set(open) { nav.classList.toggle('is-open', open); button.setAttribute('aria-expanded', open); }
-      button.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
-      nav.querySelector('.menu').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-      document.addEventListener('pointerdown', function (e) { if (!nav.contains(e.target)) set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); button.focus(); } });
-      matchMedia('(max-width: 720px)').addEventListener('change', function () { set(false); });
-    })();
-  </script>
 
   <main id="main">
 
