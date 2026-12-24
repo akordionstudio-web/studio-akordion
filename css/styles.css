@@ -537,9 +537,9 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 .is-live .wrapped__n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* drawn on the canvas instead */
 .is-live .wrapped__art { display: block; width: min(100%, 1076px, 92svh); margin: 0; }
 .is-live .wrapped__stage h2 { margin-bottom: 8px; }
-/* narrower screens: the closing line sits under the number, kept small so it clears the foot and the sound button */
+/* narrower screens: the closing line sits under the number */
 @media (max-width: 960px) {
-  .is-live .wrapped__next { align-self: center; max-width: 24ch; margin-top: 24px; font-size: 24px; text-align: center; }
+  .is-live .wrapped__next { align-self: center; max-width: 24ch; margin-top: 24px; text-align: center; } /* same size as the opening line */
   .is-live .wrapped__art { width: min(100%, 72svh); }
 }
 /* wide screens: the number has the middle, a statement on each side */
@@ -776,4 +776,15 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .swipe__canvas .shot:nth-child(n+6):nth-child(-n+10) { translate: calc((var(--tile) + var(--tile-gap)) / 2) 0; }
   .swipe__canvas .shot img { aspect-ratio: 5 / 4; }
   .swipe .swipe__go { grid-area: 3 / 1; position: static; translate: none; margin-top: 32px; opacity: 1; pointer-events: auto; animation: none; }
+}
+
+/* Phones: the numbers read corner to corner: opening line top left, the number and its words
+   in the middle, closing line bottom right, with the same space above and below the middle. */
+@media (max-width: 720px) {
+  .is-live .wrapped__stage h2 { margin: 0 0 40px; }
+  .is-live .wrapped__art { width: 80%; }
+  .is-live .wrapped__list { margin-top: 8px; }
+  .is-live .wrapped__list h3 { font-size: 24px; }
+  .is-live .wrapped__list p { max-width: 30ch; }
+  .is-live .wrapped__next { align-self: flex-end; max-width: 13ch; margin-top: 40px; text-align: right; }
 }
