@@ -804,7 +804,7 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
    The links drop to the foot of the sheet and the mountains rise behind them. */
 @media (max-width: 720px) {
   .under { min-height: 0; }
-  .closing { flex: none; padding-block: 48px 0; }
+  .closing { flex: none; padding-block: 96px 0; } /* clear air between the FAQ above and the question */
   .hello { margin: 36px 0 0; }
   .under .footer { margin-top: 72px; }
   .under .footer__row { padding-bottom: 72px; } /* clear of the sound button */
