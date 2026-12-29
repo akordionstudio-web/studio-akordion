@@ -851,3 +851,14 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .brand .brand__soon.pill, .brand .brand__soon.pill:hover { border: 0; padding-inline: 0; gap: 5px; }
   .brand .brand__hello { margin-left: min(16px, 4vw); }
 }
+
+/* Paper cursor (js/cursor.js): the system arrow is hidden only once ours is on screen. */
+.paper-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; display: none; pointer-events: none; }
+.has-paper-cursor .paper-cursor { display: block; }
+.has-paper-cursor, .has-paper-cursor * { cursor: none !important; }
+.paper-cursor div { transform-origin: 6px 6px; transition: transform .16s steps(2); }
+.paper-cursor.is-over div { transform: translate(-1px, -1.5px) scale(1.12); }
+.paper-cursor.is-down div { transform: scale(.92); }
+.paper-cursor canvas { display: block; width: 28px; height: 34px; }
+.paper-cursor__black, .paper-cursor.on-light .paper-cursor__white { display: none !important; }
+.paper-cursor.on-light .paper-cursor__black { display: block !important; }
