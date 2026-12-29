@@ -233,15 +233,51 @@
   }
 
   /* ---- Lay the visible work out as one orderly tile that repeats forever in every direction ----
-     Even columns, every other column dropped half a step, each picture centred in its own space. */
+     Even columns, every other column dropped half a step, each picture centred in its own space.
+     A short list is not repeated: each piece shows once, centred, and the canvas stops at its edges. */
+  var FEW = 10;       /* fewer than this and the list does not loop */
+  function fit(it, cellW, cellH) {
+    var w, h;
+    if (it.ratio >= 1) { w = cellW * .84; h = w / it.ratio; if (h > cellH * .84) { h = cellH * .84; w = h * it.ratio; } } else { h = cellH * .84; w = h * it.ratio; }
+    return { w: w, h: h };
+  }
+  function card(b, hidden) {
+    var el = document.createElement('button');
+    el.type = 'button'; el.className = 'g-item'; el.style.width = b.w + 'px'; el.style.height = b.h + 'px';
+    el.style.setProperty('--in', (hash(b.it.id + 9) * .35).toFixed(2) + 's');
+    el.setAttribute('aria-label', b.it.title);
+    el.dataset.i = b.idx;
+    if (hidden) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
+    el.appendChild(art(b.it));
+    field.appendChild(el);
+    return el;
+  }
+  function buildStill(narrow) {
+    var N = list.length, cols = narrow ? 1 : Math.min(N, 3), rows = Math.ceil(N / cols);
+    var cellW = narrow ? vw * .96 : Math.min(vw * .32, 620), cellH = narrow ? vw * .76 : Math.min(vh * .56, 480);
+    var H = rows * cellH, top = H + 180 < vh ? (vh - H) / 2 : 90;
+    field.textContent = ''; els = [];
+    list.forEach(function (it, j) {
+      var s = fit(it, cellW, cellH), c = j % cols, r = Math.floor(j / cols);
+      var inRow = Math.min(cols, N - r * cols), left = (vw - inRow * cellW) / 2; /* a short last row stays centred */
+      var drop = cols > 1 ? (c % 2 ? .06 : -.06) * cellH : 0;
+      var el = card({ it: it, idx: j, w: s.w, h: s.h }, false);
+      els.push({ el: el, bx: left + c * cellW + (cellW - s.w) / 2, by: top + r * cellH + (cellH - s.h) / 2 + drop });
+    });
+    tile = { still: true, low: Math.min(0, vh - (top + H) - 80) };
+    P.x = T.x = P.y = T.y = 0;
+    place();
+  }
+
   function build(keepPan) {
     vw = gal.clientWidth; vh = gal.clientHeight;
-    var narrow = vw < 700, cellW = narrow ? vw * .78 : Math.min(vw * .34, 620), cellH = narrow ? vh * .36 : Math.min(vh * .48, 480);
+    var narrow = vw < 700;
+    if (list.length < FEW) { buildStill(narrow); return; }
+    var cellW = narrow ? vw * .78 : Math.min(vw * .34, 620), cellH = narrow ? vh * .36 : Math.min(vh * .48, 480);
     var N = list.length, cols = Math.max(2, 2 * Math.round(Math.sqrt(N * 1.5) / 2)), rows = Math.max(2, Math.ceil(N / cols)), cells = cols * rows;
     var TW = cols * cellW, TH = rows * cellH, base = [];
     for (var j = 0; j < cells; j++) {
-      var it = list[j % N], w, h;
-      if (it.ratio >= 1) { w = cellW * .84; h = w / it.ratio; if (h > cellH * .84) { h = cellH * .84; w = h * it.ratio; } } else { h = cellH * .84; w = h * it.ratio; }
+      var it = list[j % N], s = fit(it, cellW, cellH), w = s.w, h = s.h;
       var c = j % cols, r = Math.floor(j / cols);
       base.push({ it: it, idx: j % N, dup: j >= N, w: w, h: h, x: c * cellW + (cellW - w) / 2, y: mod(r * cellH + (c % 2 ? cellH / 2 : 0) + (cellH - h) / 2, TH) });
     }
@@ -249,14 +285,7 @@
     var mw = cellW * 1.05, mh = cellH * 1.05, cx = Math.ceil((vw + 2 * mw) / TW), cy = Math.ceil((vh + 2 * mh) / TH);
     tile = { TW: TW, TH: TH, PX: cx * TW, PY: cy * TH, mw: mw, mh: mh };
     for (var k = 0; k < cx; k++) for (var l = 0; l < cy; l++) base.forEach(function (b2) {
-      var el = document.createElement('button');
-      el.type = 'button'; el.className = 'g-item'; el.style.width = b2.w + 'px'; el.style.height = b2.h + 'px';
-      el.style.setProperty('--in', (hash(b2.it.id + 9) * .35).toFixed(2) + 's');
-      el.setAttribute('aria-label', b2.it.title);
-      el.dataset.i = b2.idx;
-      if (k || l || b2.dup) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
-      el.appendChild(art(b2.it));
-      field.appendChild(el);
+      var el = card(b2, k || l || b2.dup);
       els.push({ el: el, bx: b2.x + k * TW, by: b2.y + l * TH });
     });
     if (!keepPan) { P.x = T.x = vw * .08; P.y = T.y = vh * .04; }
@@ -265,7 +294,7 @@
 
   function place() {
     for (var i = 0; i < els.length; i++) {
-      var e = els[i], x = mod(e.bx + P.x + tile.mw, tile.PX) - tile.mw, y = mod(e.by + P.y + tile.mh, tile.PY) - tile.mh;
+      var e = els[i], x = tile.still ? e.bx + P.x : mod(e.bx + P.x + tile.mw, tile.PX) - tile.mw, y = tile.still ? e.by + P.y : mod(e.by + P.y + tile.mh, tile.PY) - tile.mh;
       e.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     }
   }
@@ -275,7 +304,8 @@
     P.x += dx * (drag ? .35 : .12); P.y += dy * (drag ? .35 : .12); place();
     requestAnimationFrame(loop);
   }
-  function go() { if (!running) { running = true; requestAnimationFrame(loop); } }
+  function fence() { if (tile.still) { T.x = 0; T.y = Math.max(tile.low, Math.min(0, T.y)); } }
+  function go() { fence(); if (!running) { running = true; requestAnimationFrame(loop); } }
   function moved() { gal.classList.add('is-moved'); }
 
   /* ---- Pan: drag, touch, trackpad or wheel, arrow keys ---- */
