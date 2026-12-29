@@ -3,6 +3,7 @@
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || !window.DOMMatrix) return;
 
+  var script = document.currentScript;
   var W = 28, H = 34, TIP = 6; /* the canvas is a little bigger than the arrow, to hold its shadow */
   function jit(n) { var s = Math.sin(n * 127.1) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; }
 
@@ -76,11 +77,11 @@
     g.drawImage(emblem, 0, 0, t.width, t.height);
     try { shape = g.getImageData(0, 0, t.width, t.height); } catch (e) {} /* not readable when opened straight from a file */
   };
-  emblem.src = 'assets/emblem.png';
+  emblem.src = new URL('../assets/emblem.png', script.src).href; /* from the script, so it works at any address */
   function loading() { return root.classList.contains('is-loading'); }
   function onEmblem(el) {
     /* on the loading screen the emblem ignores the mouse, so the page behind it is what gets reported */
-    var box = loading() ? document.querySelector('.emblem') : el && el.closest && el.closest('.emblem'), face = box && box.querySelector('.emblem__face');
+    var box = loading() ? document.querySelector('.emblem') : el && el.closest && el.closest('.emblem, .lost'), face = box && box.querySelector('.emblem__face, img');
     if (!face || !shape) return false;
     var r = face.getBoundingClientRect(), px = Math.floor((x - r.left) / r.width * shape.width), py = Math.floor((y - r.top) / r.height * shape.height);
     return px >= 0 && py >= 0 && px < shape.width && py < shape.height && shape.data[(py * shape.width + px) * 4 + 3] > 127;
@@ -98,7 +99,7 @@
     x = e.clientX; y = e.clientY;
     cursor.style.transform = 'translate3d(' + (x - TIP) + 'px,' + (y - TIP) + 'px,0)';
     root.classList.add('has-paper-cursor');
-    if (e.target !== under || loading() || (e.target.closest && e.target.closest('.emblem'))) read(e.target);
+    if (e.target !== under || loading() || (e.target.closest && e.target.closest('.emblem, .lost'))) read(e.target);
   }, { passive: true, capture: true });
   /* the page can move, or change colour, under a still hand */
   function recheck() {
