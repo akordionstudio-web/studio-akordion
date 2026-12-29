@@ -55,9 +55,10 @@
   cursor.className = 'paper-cursor'; cursor.setAttribute('aria-hidden', 'true');
   card.appendChild(arrow(true)); card.appendChild(arrow(false));
   cursor.appendChild(card);
-  document.body.appendChild(cursor);
+  var root = document.documentElement;
+  root.appendChild(cursor); /* outside <body>, so page-wide rules cannot make it catch clicks */
 
-  var root = document.documentElement, x = 0, y = 0, under = null, queued = false;
+  var x = 0, y = 0, under = null, queued = false;
 
   /* the first solid background beneath the pointer decides black or white */
   function isLight(el) {

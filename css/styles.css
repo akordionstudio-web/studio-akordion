@@ -853,7 +853,8 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 }
 
 /* Paper cursor (js/cursor.js): the system arrow is hidden only once ours is on screen. */
-.paper-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; display: none; pointer-events: none; }
+.paper-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; display: none; }
+.paper-cursor, .paper-cursor * { pointer-events: none !important; } /* it must never take a click from what is under it */
 .has-paper-cursor .paper-cursor { display: block; }
 .has-paper-cursor, .has-paper-cursor * { cursor: none !important; }
 .paper-cursor div { transform-origin: 6px 6px; transition: transform .16s steps(2); }
