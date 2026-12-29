@@ -68,9 +68,25 @@
     }
     return false;
   }
+  /* the emblem is a picture, not a background colour: ask its own shape, so the eye holes stay dark */
+  var shape = null, emblem = new Image();
+  emblem.onload = function () {
+    var t = document.createElement('canvas'), g = t.getContext('2d');
+    t.width = 250; t.height = Math.round(250 * emblem.height / emblem.width);
+    g.drawImage(emblem, 0, 0, t.width, t.height);
+    try { shape = g.getImageData(0, 0, t.width, t.height); } catch (e) {} /* not readable when opened straight from a file */
+  };
+  emblem.src = 'assets/emblem.png';
+  function onEmblem(el) {
+    var box = el && el.closest && el.closest('.emblem'), face = box && box.querySelector('.emblem__face');
+    if (!face || !shape) return false;
+    var r = face.getBoundingClientRect(), px = Math.floor((x - r.left) / r.width * shape.width), py = Math.floor((y - r.top) / r.height * shape.height);
+    return px >= 0 && py >= 0 && px < shape.width && py < shape.height && shape.data[(py * shape.width + px) * 4 + 3] > 127;
+  }
+
   function read(el) {
     under = el;
-    cursor.classList.toggle('on-light', isLight(el));
+    cursor.classList.toggle('on-light', onEmblem(el) || isLight(el));
     cursor.classList.toggle('is-over', !!(el && el.closest && el.closest('a, button, summary, [role="button"], .sticker, .cutout, .emblem')));
   }
   function hide() { root.classList.remove('has-paper-cursor'); }
@@ -80,7 +96,7 @@
     x = e.clientX; y = e.clientY;
     cursor.style.transform = 'translate3d(' + (x - TIP) + 'px,' + (y - TIP) + 'px,0)';
     root.classList.add('has-paper-cursor');
-    if (e.target !== under) read(e.target);
+    if (e.target !== under || (e.target.closest && e.target.closest('.emblem'))) read(e.target);
   }, { passive: true, capture: true });
   /* the page can move, or change colour, under a still hand */
   function recheck() {
