@@ -77,8 +77,10 @@
     try { shape = g.getImageData(0, 0, t.width, t.height); } catch (e) {} /* not readable when opened straight from a file */
   };
   emblem.src = 'assets/emblem.png';
+  function loading() { return root.classList.contains('is-loading'); }
   function onEmblem(el) {
-    var box = el && el.closest && el.closest('.emblem'), face = box && box.querySelector('.emblem__face');
+    /* on the loading screen the emblem ignores the mouse, so the page behind it is what gets reported */
+    var box = loading() ? document.querySelector('.emblem') : el && el.closest && el.closest('.emblem'), face = box && box.querySelector('.emblem__face');
     if (!face || !shape) return false;
     var r = face.getBoundingClientRect(), px = Math.floor((x - r.left) / r.width * shape.width), py = Math.floor((y - r.top) / r.height * shape.height);
     return px >= 0 && py >= 0 && px < shape.width && py < shape.height && shape.data[(py * shape.width + px) * 4 + 3] > 127;
@@ -96,7 +98,7 @@
     x = e.clientX; y = e.clientY;
     cursor.style.transform = 'translate3d(' + (x - TIP) + 'px,' + (y - TIP) + 'px,0)';
     root.classList.add('has-paper-cursor');
-    if (e.target !== under || (e.target.closest && e.target.closest('.emblem'))) read(e.target);
+    if (e.target !== under || loading() || (e.target.closest && e.target.closest('.emblem'))) read(e.target);
   }, { passive: true, capture: true });
   /* the page can move, or change colour, under a still hand */
   function recheck() {
