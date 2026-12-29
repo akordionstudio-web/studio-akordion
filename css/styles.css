@@ -863,3 +863,15 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 .paper-cursor canvas { display: block; width: 28px; height: 34px; }
 .paper-cursor__black, .paper-cursor.on-light .paper-cursor__white { display: none !important; }
 .paper-cursor.on-light .paper-cursor__black { display: block !important; }
+
+/* Team: a red marker line just off each shoulder, for the person under the mouse. The lines are
+   traced from the full cut-outs, so they belong to the side-by-side layout only. */
+.cutout__line { display: none; }
+@media (hover: hover) and (min-width: 861px) {
+  .cutout__line { display: block; position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; visibility: hidden; fill: none; stroke: var(--accent); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+  .cutout:hover .cutout__line, .cutout:focus .cutout__line { visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cutout:hover .cutout__line, .cutout:focus .cutout__line { animation: shoulder .3s steps(5) backwards; }
+}
+@keyframes shoulder { from { clip-path: inset(-10% -10% 75% -10%); } to { clip-path: inset(-10% -10% -10% -10%); } }
