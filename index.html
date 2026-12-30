@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://studioakordion.com/">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="96x96">
-  <link rel="stylesheet" href="css/styles.css?v=20261237">
+  <link rel="stylesheet" href="css/styles.css?v=20261238">
   <script>
     /* Hide the page behind the loading intro before it first paints. It plays once per visit (until the
        tab is closed), and is skipped for links to a section and for people who ask for less motion.
@@ -174,8 +174,6 @@
         </ul>
         <p class="wrapped__next">And more<br>to come</p>
       </div>
-      <!-- phones: one stopping place for each number, so a quick swipe cannot jump past it -->
-      <i class="wrapped__stop" style="--at: .3" aria-hidden="true"></i><i class="wrapped__stop" style="--at: .9" aria-hidden="true"></i><i class="wrapped__stop" style="--at: 1.5" aria-hidden="true"></i>
     </section>
 
     <!-- TODO: confirm titles and add photos in place of the initials -->
@@ -1078,9 +1076,8 @@
        and is then drawn as layered paper: soft shadow, a few layers of edge, the face on top. */
     window.studioPaper = function (canvas, W, H, look) {
       look = look || {};
-      var k = look.scale || 1; /* below 1, the same picture from fewer pixels */
-      var ctx = canvas.getContext('2d'), PAD = 16 * k;
-      canvas.width = W + PAD + 60 * k; canvas.height = H + PAD + 66 * k;
+      var ctx = canvas.getContext('2d'), PAD = 16;
+      canvas.width = W + PAD + 60; canvas.height = H + PAD + 66;
       function sheet() { var c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
       var shape = sheet(), edge = sheet(), face = sheet(), shade = sheet();
 
@@ -1132,7 +1129,7 @@
       function colour(value) { return function (c) { c.fillStyle = value; c.fillRect(0, 0, W, H); }; }
       /* px and py, about -0.5 to 0.5, move the thickness and shadow like a fixed light */
       function compose(px, py) {
-        var ex = (3.6 - px * 2) * k, ey = (4 - py * 2) * k, i;
+        var ex = 3.6 - px * 2, ey = 4 - py * 2, i;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         var far = look.lift || 13;
         ctx.globalAlpha = look.shadow || .28; ctx.drawImage(shade, PAD + ex * far, PAD + ey * far); ctx.globalAlpha = 1;
@@ -1170,18 +1167,16 @@
 
       var paper = new Image(), fields = [], now = null, index = -1, timer = 0, px = 0, py = 0;
       var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-      /* a phone cannot redraw the full-size sheet fast enough to follow a swipe, so it draws a smaller one, in fewer frames */
-      var k = window.matchMedia('(max-width: 720px)').matches ? .6 : 1;
-      var W = 1000 * k, H = 420 * k;
-      var sheets = window.studioPaper(canvas, W, H, { scale: k });
+      var sheets = window.studioPaper(canvas, 1000, 420);
+      var W = 1000, H = 420;
       function compose() { sheets.compose(px, py); }
       function draw(d) { sheets.draw(d, paper); compose(); }
       function field(text) {
         return sheets.field(function (c) {
-          var size = 440 * k;
+          var size = 440;
           function font() { c.font = '700 ' + size + 'px Allo, system-ui, sans-serif'; }
           font();
-          size = Math.min(size, size * (W - 80 * k) / c.measureText(text).width);
+          size = Math.min(size, size * (W - 80) / c.measureText(text).width);
           font();
           var m = c.measureText(text);
           c.textAlign = 'center';
@@ -1191,9 +1186,9 @@
 
       function morph(to) {
         clearTimeout(timer);
-        var from = now, target = fields[to], frames = still.matches || !from ? 1 : (k < 1 ? 5 : 9), step = 0;
+        var from = now, target = fields[to], frames = still.matches || !from ? 1 : 9, step = 0;
         (function frame() {
-          var t = ++step / frames, e = t * t * (3 - 2 * t), swell = Math.sin(Math.PI * t) * 7 * k;
+          var t = ++step / frames, e = t * t * (3 - 2 * t), swell = Math.sin(Math.PI * t) * 7;
           var mix = new Float32Array(W * H), i;
           for (i = 0; i < W * H; i++) mix[i] = step === frames ? target[i] : from[i] + (target[i] - from[i]) * e - swell;
           now = mix;
@@ -1201,11 +1196,43 @@
           if (step < frames) timer = setTimeout(frame, 75);
         }());
       }
+      /* Phones: an iPhone kept showing the first number however often the sheet was redrawn. So there, every
+         picture (each number, and the few frames between two) is printed once on a sheet of its own, and
+         changing number only swaps which sheet is showing. */
+      var phone = window.matchMedia('(max-width: 720px)').matches;
+      var STEPS = 5, prints = [], at = -1;
+      function print(i) {
+        if (prints[i]) return prints[i];
+        var a = Math.floor(i / STEPS), t = (i % STEPS) / STEPS, d = fields[a];
+        if (t) {
+          var from = fields[a], to = fields[a + 1], e = t * t * (3 - 2 * t), swell = Math.sin(Math.PI * t) * 7, j;
+          d = new Float32Array(W * H);
+          for (j = 0; j < W * H; j++) d[j] = from[j] + (to[j] - from[j]) * e - swell;
+        }
+        var sheet = document.createElement('canvas'), press = window.studioPaper(sheet, W, H);
+        press.draw(d, paper);
+        press.compose(0, 0);
+        sheet.style.display = 'none';
+        canvas.parentNode.appendChild(sheet);
+        return (prints[i] = sheet);
+      }
+      function turn(to) {
+        clearTimeout(timer);
+        var goal = to * STEPS;
+        (function frame() {
+          var next = at < 0 || still.matches ? goal : at + (goal > at ? 1 : goal < at ? -1 : 0);
+          var sheet = print(next);
+          if (at >= 0) prints[at].style.display = 'none';
+          sheet.style.display = '';
+          at = next;
+          if (at !== goal) timer = setTimeout(frame, 75);
+        }());
+      }
       function show(n) {
         if (n === index) return;
         index = n;
         items.forEach(function (li, i) { li.classList.toggle('is-on', i === n); });
-        morph(n);
+        if (phone) turn(n); else morph(n);
       }
       function onScroll() {
         var box = section.getBoundingClientRect(), stage = section.firstElementChild;
@@ -1217,6 +1244,12 @@
       function start() {
         fields = Array.prototype.map.call(items, function (li) { return field(li.querySelector('.wrapped__n').textContent); });
         section.classList.add('is-live');
+        if (phone) {
+          canvas.style.display = 'none';
+          /* print the rest ahead of time, one at a time so the page never stalls */
+          var last = (fields.length - 1) * STEPS, i = 0;
+          setTimeout(function ahead() { print(i); if (i++ < last) setTimeout(ahead, 60); }, 300);
+        }
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
         onScroll();
