@@ -522,6 +522,7 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 .wrapped h2 { align-self: flex-start; max-width: 14ch; text-align: left; }
 .wrapped__next { align-self: flex-end; max-width: 13ch; margin-top: 40px; text-align: right; }
 .wrapped__art { display: none; }
+.wrapped__stop { display: none; }
 .wrapped__list { display: grid; gap: 40px; margin-top: 24px; list-style: none; }
 .wrapped__n { display: block; font-size: clamp(72px, 14vw, 180px); font-weight: 700; line-height: 1; }
 .wrapped h3 { font-size: clamp(24px, 3vw, 42px); line-height: 1.1; text-transform: uppercase; }
@@ -778,6 +779,10 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
   .is-live .wrapped__list h3 { font-size: 24px; }
   .is-live .wrapped__list p { max-width: 30ch; }
   .is-live .wrapped__next { align-self: flex-end; max-width: 13ch; margin-top: 40px; text-align: right; }
+  /* each swipe pauses on the next number (the stops sit in the middle of each number's stretch of scrolling) */
+  html:has(.wrapped.is-live) { scroll-snap-type: y proximity; }
+  .wrapped.is-live { position: relative; }
+  .wrapped.is-live .wrapped__stop { display: block; position: absolute; top: calc(var(--view) * var(--at)); left: 0; width: 1px; height: 1px; scroll-margin-top: var(--nav-height); scroll-snap-align: start; scroll-snap-stop: always; }
 }
 
 /* Phones: the team as headshots (their own cut files, chosen in the page), all faces one size. */

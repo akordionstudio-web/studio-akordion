@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://studioakordion.com/">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="96x96">
-  <link rel="stylesheet" href="css/styles.css?v=20261236">
+  <link rel="stylesheet" href="css/styles.css?v=20261237">
   <script>
     /* Hide the page behind the loading intro before it first paints. It plays once per visit (until the
        tab is closed), and is skipped for links to a section and for people who ask for less motion.
@@ -174,6 +174,8 @@
         </ul>
         <p class="wrapped__next">And more<br>to come</p>
       </div>
+      <!-- phones: one stopping place for each number, so a quick swipe cannot jump past it -->
+      <i class="wrapped__stop" style="--at: .3" aria-hidden="true"></i><i class="wrapped__stop" style="--at: .9" aria-hidden="true"></i><i class="wrapped__stop" style="--at: 1.5" aria-hidden="true"></i>
     </section>
 
     <!-- TODO: confirm titles and add photos in place of the initials -->
