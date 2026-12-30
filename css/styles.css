@@ -773,6 +773,7 @@ main + .footer .footer__row { padding-bottom: 72px; } /* clear of the sound butt
 @media (max-width: 720px) {
   .is-live .wrapped__stage h2 { margin: 0 0 40px; }
   .is-live .wrapped__art { width: 80%; }
+  .is-live .wrapped__art { animation: none; } /* the flickering grain repaints the whole number, too heavy while swiping */
   .is-live .wrapped__list { margin-top: 8px; }
   .is-live .wrapped__list h3 { font-size: 24px; }
   .is-live .wrapped__list p { max-width: 30ch; }
